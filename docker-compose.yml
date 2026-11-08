@@ -1,0 +1,17 @@
+# Local PostgreSQL for development only.
+# Start with: docker compose up -d
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: nyakiliba
+      POSTGRES_PASSWORD: change-me
+      POSTGRES_DB: nyakiliba
+    ports:
+      - "5432:5432"
+    volumes:
+      - nyakiliba_pgdata:/var/lib/postgresql/data
+
+volumes:
+  nyakiliba_pgdata:

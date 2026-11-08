@@ -1,0 +1,29 @@
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# next.js
+/.next/
+/out/
+next-env.d.ts
+
+# production
+/build
+/coverage
+
+# local environment files
+.env
+.env.local
+.env.*.local
+
+# uploaded files (local development storage)
+/public/uploads/*
+!/public/uploads/.gitkeep
+
+# misc
+.DS_Store
+Thumbs.db
+*.pem
+.vercel
+*.tsbuildinfo

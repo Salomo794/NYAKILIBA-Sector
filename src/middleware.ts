@@ -1,0 +1,85 @@
+import { NextResponse, type NextRequest } from "next/server";
+import { isLocale, defaultLocale } from "@/i18n/config";
+import { verifySessionToken } from "@/lib/auth/token";
+import { CSRF_COOKIE, SESSION_COOKIE } from "@/lib/auth/secret";
+
+function newCsrfToken(): string {
+  const bytes = new Uint8Array(32);
+  crypto.getRandomValues(bytes);
+  return Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
+function setCsrfCookie(response: NextResponse, token: string): NextResponse {
+  response.cookies.set(CSRF_COOKIE, token, {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
+    path: "/",
+    maxAge: 60 * 60 * 24 * 7,
+  });
+  return response;
+}
+
+export async function middleware(request: NextRequest) {
+  const { pathname } = request.nextUrl;
+
+  if (
+    pathname.startsWith("/_next") ||
+    pathname.startsWith("/api") ||
+    pathname === "/favicon.ico" ||
+    pathname === "/robots.txt" ||
+    pathname === "/sitemap.xml" ||
+    pathname === "/manifest.webmanifest" ||
+    /\.[^/]+$/.test(pathname)
+  ) {
+    return NextResponse.next();
+  }
+
+  const existingCsrf = request.cookies.get(CSRF_COOKIE)?.value;
+  const csrfToken = existingCsrf ?? newCsrfToken();
+
+  const samePathRedirect = () => {
+    const url = request.nextUrl.clone();
+    return setCsrfCookie(NextResponse.redirect(url), csrfToken);
+  };
+
+  const segments = pathname.split("/").filter(Boolean);
+  const first = segments[0];
+
+  if (!isLocale(first)) {
+    const url = request.nextUrl.clone();
+    url.pathname = pathname === "/" ? `/${defaultLocale}` : `/${defaultLocale}${pathname}`;
+    return setCsrfCookie(NextResponse.redirect(url), csrfToken);
+  }
+
+  const locale = first;
+
+  if (segments[1] === "admin") {
+    const token = request.cookies.get(SESSION_COOKIE)?.value;
+    const session = token ? await verifySessionToken(token) : null;
+
+    if (!session) {
+      const url = request.nextUrl.clone();
+      url.pathname = `/${locale}/login`;
+      url.search = `?next=${encodeURIComponent(pathname)}`;
+      return setCsrfCookie(NextResponse.redirect(url), csrfToken);
+    }
+
+    if (session.role === "RESIDENT") {
+      const url = request.nextUrl.clone();
+      url.pathname = `/${locale}/account`;
+      url.search = "?error=forbidden";
+      return setCsrfCookie(NextResponse.redirect(url), csrfToken);
+    }
+  }
+
+  if (!existingCsrf) {
+    return samePathRedirect();
+  }
+
+  return NextResponse.next();
+}
+
+export const config = {
+  matcher: ["/((?!_next/static|_next/image|images|uploads).*)"],
+};

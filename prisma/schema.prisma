@@ -1,0 +1,235 @@
+// Nyakiliba Sector - Prisma schema
+// All public content has English (en), Kinyarwanda (rw) and French (fr) text fields.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  STAFF
+  RESIDENT
+}
+
+enum MessageStatus {
+  NEW
+  READ
+  ARCHIVED
+}
+
+enum RequestStatus {
+  RECEIVED
+  IN_PROGRESS
+  DONE
+}
+
+enum ContactCategory {
+  EMERGENCY
+  OFFICE
+  OTHER
+}
+
+model User {
+  id              String    @id @default(cuid())
+  email           String    @unique
+  passwordHash    String
+  name            String
+  role            Role      @default(RESIDENT)
+  isActive        Boolean   @default(true)
+  emailVerifiedAt DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  news                News[]               @relation("NewsAuthor")
+  serviceRequests     ServiceRequest[]
+  passwordResetTokens PasswordResetToken[]
+
+  @@index([role])
+}
+
+model PasswordResetToken {
+  id        String    @id @default(cuid())
+  tokenHash String    @unique
+  userId    String
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model News {
+  id          String    @id @default(cuid())
+  slug        String    @unique
+  titleEn     String
+  titleRw     String
+  titleFr     String
+  excerptEn   String    @db.Text
+  excerptRw   String    @db.Text
+  excerptFr   String    @db.Text
+  bodyEn      String    @db.Text
+  bodyRw      String    @db.Text
+  bodyFr      String    @db.Text
+  categoryEn  String?
+  categoryRw  String?
+  categoryFr  String?
+  coverImage  String?
+  coverAlt    String?
+  published   Boolean   @default(false)
+  publishedAt DateTime?
+  authorId    String?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  author User? @relation("NewsAuthor", fields: [authorId], references: [id], onDelete: SetNull)
+
+  @@index([published, publishedAt])
+}
+
+model Event {
+  id            String    @id @default(cuid())
+  slug          String    @unique
+  titleEn       String
+  titleRw       String
+  titleFr       String
+  descriptionEn String    @db.Text
+  descriptionRw String    @db.Text
+  descriptionFr String    @db.Text
+  locationEn    String
+  locationRw    String
+  locationFr    String
+  startsAt      DateTime
+  endsAt        DateTime?
+  published     Boolean   @default(false)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  @@index([published, startsAt])
+}
+
+model GalleryImage {
+  id        String   @id @default(cuid())
+  url       String
+  altEn     String
+  altRw     String
+  altFr     String
+  captionEn String?
+  captionRw String?
+  captionFr String?
+  sortOrder Int      @default(0)
+  published Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([published, sortOrder])
+}
+
+model Leader {
+  id        String   @id @default(cuid())
+  name      String
+  roleEn    String
+  roleRw    String
+  roleFr    String
+  bioEn     String?  @db.Text
+  bioRw     String?  @db.Text
+  bioFr     String?  @db.Text
+  photoUrl  String?
+  sortOrder Int      @default(0)
+  published Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([published, sortOrder])
+}
+
+model Service {
+  id            String   @id @default(cuid())
+  slug          String   @unique
+  titleEn       String
+  titleRw       String
+  titleFr       String
+  descriptionEn String   @db.Text
+  descriptionRw String   @db.Text
+  descriptionFr String   @db.Text
+  stepsEn       String   @db.Text
+  stepsRw       String   @db.Text
+  stepsFr       String   @db.Text
+  formUrl       String?
+  formLabelEn   String?
+  formLabelRw   String?
+  formLabelFr   String?
+  sortOrder     Int      @default(0)
+  published     Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  serviceRequests ServiceRequest[]
+
+  @@index([published, sortOrder])
+}
+
+model ContactNumber {
+  id        String          @id @default(cuid())
+  labelEn   String
+  labelRw   String
+  labelFr   String
+  phone     String
+  category  ContactCategory @default(OTHER)
+  sortOrder Int             @default(0)
+  published Boolean         @default(true)
+  createdAt DateTime        @default(now())
+  updatedAt DateTime        @updatedAt
+
+  @@index([published, sortOrder])
+}
+
+model Message {
+  id        String        @id @default(cuid())
+  name      String
+  email     String
+  phone     String?
+  subject   String?
+  body      String        @db.Text
+  locale    String        @default("rw")
+  status    MessageStatus @default(NEW)
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+
+  @@index([status, createdAt])
+}
+
+model ServiceRequest {
+  id           String        @id @default(cuid())
+  trackingCode String        @unique
+  userId       String?
+  serviceId    String?
+  name         String
+  email        String
+  phone        String?
+  details      String        @db.Text
+  status       RequestStatus @default(RECEIVED)
+  adminNote    String?       @db.Text
+  locale       String        @default("rw")
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  user    User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  service Service? @relation(fields: [serviceId], references: [id], onDelete: SetNull)
+
+  @@index([status, createdAt])
+  @@index([email])
+}
+
+model Setting {
+  key       String   @id
+  value     String   @db.Text
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
