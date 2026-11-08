@@ -9,6 +9,12 @@ export const SITE = {
   officePhotoAlt:
     "Staff and community members standing in front of the Nyakiliba Sector office building.",
   mapEmbedFallback: "https://maps.google.com/maps?q=Nyakiliba%20Sector%2C%20Rwanda&output=embed",
+  social: {
+    facebook: "https://www.facebook.com/", // replace with official page URL
+    instagram: "https://www.instagram.com/", // replace with official profile URL
+    whatsapp: "https://wa.me/", // replace with number, e.g. https://wa.me/2507XXXXXXXX
+    x: "https://x.com/", // replace with official profile URL
+  },
 } as const;
 
 export type NavItem = {
@@ -37,6 +43,7 @@ export const adminNav: Array<{ href: string; labelKey: keyof Messages; roles: st
   { href: "/admin/contacts", labelKey: "admin.contacts", roles: ["ADMIN"] },
   { href: "/admin/messages", labelKey: "admin.messages", roles: ["ADMIN"] },
   { href: "/admin/requests", labelKey: "admin.requests", roles: ["ADMIN"] },
+  { href: "/admin/appointments", labelKey: "admin.appointments", roles: ["ADMIN", "STAFF"] },
   { href: "/admin/users", labelKey: "admin.users", roles: ["ADMIN"] },
   { href: "/admin/settings", labelKey: "admin.settings", roles: ["ADMIN"] },
 ];

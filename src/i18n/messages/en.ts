@@ -232,6 +232,7 @@ const en = {
   "footer.hours": "Office hours",
   "footer.admin": "Staff login",
   "footer.tagline": "our better choice",
+  "footer.followUs": "Follow us",
 
   "common.readMore": "Read more",
   "common.viewAll": "View all",
@@ -599,6 +600,16 @@ const en = {
   "common.allowedTypes": "Allowed file types",
   "common.noFile": "No file selected",
   "common.uploadComplete": "Upload complete",
+
+  "ai.title": "AI Assistant",
+  "ai.intro": "Ask me about Nyakiliba Sector services and procedures.",
+  "ai.notConfigured": "The AI assistant is not currently configured. Please contact the sector office directly.",
+  "ai.questionTooShort": "Please enter a question.",
+  "ai.error": "Sorry, I couldn't process your question. Please try again or contact the sector office.",
+  "ai.placeholder": "Ask about services, requirements, office hours, or events...",
+  "ai.ask": "Ask",
+  "ai.asking": "Thinking...",
+  "ai.disclaimer": "This AI assistant provides information based on approved sector data. For official matters, please contact the sector office directly.",
 } as const;
 
 export default en;

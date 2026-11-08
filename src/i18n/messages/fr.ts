@@ -233,6 +233,7 @@ const fr: Partial<Messages> = {
   "footer.hours": "Heures d'ouverture",
   "footer.admin": "Connexion du personnel",
   "footer.tagline": "notre meilleur choix",
+  "footer.followUs": "Suivez-nous",
 
   "common.readMore": "Lire la suite",
   "common.viewAll": "Tout voir",
@@ -445,6 +446,16 @@ const fr: Partial<Messages> = {
   "common.allowedTypes": "Types de fichiers autorisÃ©s",
   "common.noFile": "Aucun fichier sÃ©lectionnÃ©",
   "common.uploadComplete": "TÃ©lÃ©chargement terminÃ©",
+
+  "ai.title": "Assistant IA",
+  "ai.intro": "Posez-moi des questions sur les services et procÃ©dures du secteur de Nyakiliba.",
+  "ai.notConfigured": "L'assistant IA n'est pas configurÃ© actuellement. Veuillez contacter le bureau du secteur directement.",
+  "ai.questionTooShort": "Veuillez saisir une question.",
+  "ai.error": "DÃ©solÃ©, je n'ai pas pu traiter votre question. Veuillez rÃ©essayer ou contacter le bureau du secteur.",
+  "ai.placeholder": "Posez des questions sur les services, conditions, heures d'ouverture, ou Ã©vÃ¨nements...",
+  "ai.ask": "Demander",
+  "ai.asking": "RÃ©flexion...",
+  "ai.disclaimer": "Cet assistant IA fournit des informations basÃ©es sur des donnÃ©es sectorielles approuvÃ©es. Pour les affaires officielles, veuillez contacter le bureau du secteur directement.",
 } as const;
 
 export default fr;

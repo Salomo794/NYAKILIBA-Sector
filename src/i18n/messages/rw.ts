@@ -233,6 +233,7 @@ const rw: Partial<Messages> = {
   "footer.hours": "Amasaha y'akazi",
   "footer.admin": "Injira y'abakozi",
   "footer.tagline": "ihitamo ryacu ryiza",
+  "footer.followUs": "Dukurikire",
 
   "common.readMore": "Soma byinshi",
   "common.viewAll": "Reba byose",
@@ -445,6 +446,16 @@ const rw: Partial<Messages> = {
   "common.allowedTypes": "Ibisabwa bikorezwa",
   "common.noFile": "Ntapapuro yafashajwe",
   "common.uploadComplete": "Ku zamurire neza.",
+
+  "ai.title": "Umusatsi w'AI",
+  "ai.intro": "Umenyeshe mu bisaba n'intambwe z'Umurenge wa Nyakiliba.",
+  "ai.notConfigured": "Umusatsi w'AI ntiri ajustere kora. Vugana n'ibiro by'umurenge ku bukorera bukeye.",
+  "ai.questionTooShort": "Menya ubusunzu.",
+  "ai.error": "Sinabonyemye kunyesha ibisobanuro bwawe. Ongera ugerageze cyangwa vugana n'ibiro by'umurenge.",
+  "ai.placeholder": "Menya bisaba mu serivisi, intambwe, amasaha y'akazi, cyangwa ibikorwa...",
+  "ai.ask": "Menya",
+  "ai.asking": "Bikoresha...",
+  "ai.disclaimer": "Umusatsi w'AI atanga ibisobanuro birengerezwa n'imisebantwanigaba y'umurenge. Mu ibikorwa bishya, vugana n'ibiro by'umurenge.",
 } as const;
 
 export default rw;
