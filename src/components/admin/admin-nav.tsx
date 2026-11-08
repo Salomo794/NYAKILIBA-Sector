@@ -7,6 +7,7 @@ import type { Locale } from "@/i18n/config";
 import type { Role } from "@prisma/client";
 import { adminNav } from "@/lib/site";
 import { cn } from "@/lib/utils";
+import { AdminIcon } from "@/components/admin/icons";
 
 export function AdminNav({
   locale,
@@ -38,7 +39,8 @@ export function AdminNav({
                 : "text-slate-600 hover:bg-pink-50 hover:text-pink-800",
             )}
           >
-            {messages[item.labelKey]}
+            <AdminIcon name={item.href} className="shrink-0" />
+            <span>{messages[item.labelKey]}</span>
           </Link>
         );
       })}

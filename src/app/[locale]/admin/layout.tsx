@@ -27,11 +27,23 @@ export default async function AdminLayout({
     user.role === "ADMIN" ? messages["admin.roleAdmin"] : messages["admin.roleStaff"];
 
   return (
-    <div className="border-t border-slate-200 bg-slate-50">
+    <div className="border-t border-slate-200 bg-slate-100/70">
       <div className="container-page flex flex-col gap-6 py-6 lg:flex-row lg:gap-8">
         <aside className="lg:w-64 lg:shrink-0">
-          <div className="card p-4">
-            <p className="px-3 text-xs font-bold uppercase tracking-[0.18em] text-slate-400">
+          <div className="card p-4 lg:sticky lg:top-24">
+            <div className="flex items-center gap-3 border-b border-slate-200 px-1 pb-4">
+              <span
+                aria-hidden="true"
+                className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-pink-100 text-base font-black text-pink-700"
+              >
+                {(user.name.trim()[0] ?? "?").toUpperCase()}
+              </span>
+              <div className="min-w-0">
+                <p className="truncate text-sm font-bold text-ink">{user.name}</p>
+                <span className="badge-pink mt-1">{roleMessage}</span>
+              </div>
+            </div>
+            <p className="mt-4 px-3 text-xs font-bold uppercase tracking-[0.18em] text-slate-400">
               {messages["admin.dashboard"]}
             </p>
             <div className="mt-3 overflow-x-auto lg:overflow-visible">
@@ -40,9 +52,7 @@ export default async function AdminLayout({
               </div>
             </div>
             <div className="mt-5 border-t border-slate-200 px-3 pt-4">
-              <p className="text-sm font-bold text-ink">{user.name}</p>
-              <p className="text-xs text-slate-500">{roleMessage}</p>
-              <div className="mt-3 flex flex-wrap items-center gap-3 text-xs">
+              <div className="flex flex-wrap items-center gap-3 text-xs">
                 <Link href={`/${locale}`} className="link">
                   {messages["common.viewSite"]}
                 </Link>
@@ -64,7 +74,7 @@ export default async function AdminLayout({
           </div>
         </aside>
 
-        <main className="min-w-0 flex-1">{children}</main>
+        <main className="admin-shell min-w-0 flex-1">{children}</main>
       </div>
     </div>
   );

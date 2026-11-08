@@ -10,6 +10,7 @@ import { isAdmin } from "@/lib/auth/rbac";
 import { formatDate, formatDateTime, localized } from "@/lib/utils";
 import { badgeClassForStatus } from "@/lib/status";
 import { AdminPageHeader } from "@/components/admin/admin-page-header";
+import { AdminIcon } from "@/components/admin/icons";
 
 export const dynamic = "force-dynamic";
 
@@ -49,6 +50,7 @@ export default async function AdminDashboardPage({
     upcomingEvents,
     recentMessages,
     recentRequests,
+    statusGroups,
   ] = await Promise.all([
     admin ? prisma.message.count({ where: { status: "NEW" } }) : Promise.resolve(0),
     admin
@@ -66,7 +68,36 @@ export default async function AdminDashboardPage({
           include: { service: true },
         })
       : Promise.resolve([]),
+    admin
+      ? prisma.serviceRequest.groupBy({ by: ["status"], _count: { _all: true } })
+      : Promise.resolve([]),
   ]);
+
+  const statusOrder = ["RECEIVED", "IN_PROGRESS", "DONE"] as const;
+  const statusCounts = statusOrder.map((key) => ({
+    key,
+    count: statusGroups.find((group) => group.status === key)?._count._all ?? 0,
+  }));
+  const statusTotal = statusCounts.reduce((sum, item) => sum + item.count, 0);
+  const statusBar: Record<string, string> = {
+    RECEIVED: "bg-sunshine-400",
+    IN_PROGRESS: "bg-sky-500",
+    DONE: "bg-emerald-500",
+  };
+
+  const quickActions = [
+    { href: `/${locale}/admin/news/new`, label: messages["admin.newNews"], icon: "/admin/news" },
+    {
+      href: `/${locale}/admin/events/new`,
+      label: messages["admin.newEvent"],
+      icon: "/admin/events",
+    },
+    {
+      href: `/${locale}/admin/gallery/new`,
+      label: messages["admin.newPhoto"],
+      icon: "/admin/gallery",
+    },
+  ];
 
   const cards = [
     admin
@@ -75,6 +106,8 @@ export default async function AdminDashboardPage({
           value: newMessages,
           hint: messages["admin.newMessages"],
           href: `/${locale}/admin/messages`,
+          icon: "/admin/messages",
+          tone: "bg-pink-100 text-pink-700",
         }
       : null,
     admin
@@ -83,6 +116,8 @@ export default async function AdminDashboardPage({
           value: pendingRequests,
           hint: messages["admin.pendingRequests"],
           href: `/${locale}/admin/requests`,
+          icon: "/admin/requests",
+          tone: "bg-sunshine-100 text-sunshine-700",
         }
       : null,
     {
@@ -90,12 +125,16 @@ export default async function AdminDashboardPage({
       value: publishedNews,
       hint: messages["admin.news"],
       href: `/${locale}/admin/news`,
+      icon: "/admin/news",
+      tone: "bg-sky-100 text-sky-700",
     },
     {
       label: messages["admin.summaryEvents"],
       value: upcomingEvents,
       hint: messages["admin.events"],
       href: `/${locale}/admin/events`,
+      icon: "/admin/events",
+      tone: "bg-emerald-100 text-emerald-700",
     },
   ].filter((card): card is NonNullable<typeof card> => card !== null);
 
@@ -108,13 +147,68 @@ export default async function AdminDashboardPage({
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {cards.map((card) => (
-          <Link key={card.label} href={card.href} className="card p-5 hover:border-pink-200">
-            <p className="text-xs font-bold uppercase tracking-wide text-slate-500">{card.label}</p>
-            <p className="mt-2 text-3xl font-black text-pink-700">{card.value}</p>
-            <p className="mt-1 text-xs text-slate-400">{card.hint}</p>
+          <Link key={card.label} href={card.href} className="stat-card">
+            <div className="min-w-0">
+              <p className="text-xs font-bold uppercase tracking-wide text-slate-500">
+                {card.label}
+              </p>
+              <p className="mt-2 text-3xl font-black tabular-nums text-ink">{card.value}</p>
+              <p className="mt-1 truncate text-xs text-slate-400">{card.hint}</p>
+            </div>
+            <span className={`stat-icon ${card.tone}`}>
+              <AdminIcon name={card.icon} />
+            </span>
           </Link>
         ))}
       </div>
+
+      <section className="card mt-6 flex flex-wrap items-center gap-3 p-4">
+        {quickActions.map((action) => (
+          <Link
+            key={action.href}
+            href={action.href}
+            className="btn-outline gap-2 px-4 py-2 text-xs"
+          >
+            <AdminIcon name="plus" width={16} height={16} />
+            {action.label}
+          </Link>
+        ))}
+      </section>
+
+      {admin && statusTotal > 0 ? (
+        <section className="card mt-6 p-5">
+          <h2 className="text-lg font-bold text-ink">{messages["admin.summaryRequests"]}</h2>
+          <div
+            className="mt-4 flex h-3 w-full overflow-hidden rounded-full bg-slate-100"
+            role="img"
+            aria-label={statusCounts
+              .map(
+                (item) =>
+                  `${messages[`status.${item.key}` as keyof typeof messages]}: ${item.count}`,
+              )
+              .join(", ")}
+          >
+            {statusCounts.map((item) =>
+              item.count > 0 ? (
+                <span
+                  key={item.key}
+                  className={statusBar[item.key]}
+                  style={{ width: `${(item.count / statusTotal) * 100}%` }}
+                />
+              ) : null,
+            )}
+          </div>
+          <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+            {statusCounts.map((item) => (
+              <li key={item.key} className="flex items-center gap-2 text-slate-600">
+                <span className={`h-2.5 w-2.5 rounded-full ${statusBar[item.key]}`} />
+                {messages[`status.${item.key}` as keyof typeof messages]}
+                <strong className="tabular-nums text-ink">{item.count}</strong>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
 
       {admin ? (
         <div className="mt-8 grid gap-6 xl:grid-cols-2">
