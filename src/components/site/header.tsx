@@ -139,33 +139,43 @@ export function SiteHeader({
               type="search"
               name="q"
               placeholder={labels.searchPlaceholder}
-              className="h-9 w-36 rounded-l-full border border-r-0 border-slate-200 bg-slate-50/60 px-3 text-xs text-ink placeholder:text-slate-400 focus:border-pink-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-pink-100"
+              className="h-9 w-40 rounded-l-full border border-r-0 border-slate-200 bg-slate-50/70 px-3.5 text-xs text-ink placeholder:text-slate-400 transition focus:border-pink-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-pink-100"
             />
             <button
               type="submit"
-              className="h-9 rounded-r-full border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 transition hover:border-sunshine-400 hover:bg-sunshine-50 hover:text-ink"
+              aria-label={labels.searchLabel}
+              className="grid h-9 w-10 place-items-center rounded-r-full border border-slate-200 bg-white text-slate-600 transition hover:border-pink-200 hover:bg-pink-50/50 hover:text-pink-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-100"
             >
-              {labels.searchLabel}
+              <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+                <circle cx="11" cy="11" r="7" />
+                <path d="M20 20l-3.5-3.5" />
+              </svg>
             </button>
           </form>
 
           <label htmlFor="locale-switcher" className="sr-only">
             {labels.language}
           </label>
-          <select
-            id="locale-switcher"
-            value={locale}
-            onChange={(event) => changeLocale(event.target.value)}
-            className="h-9 rounded-full border border-slate-200 bg-white px-2.5 text-xs font-semibold text-slate-700 focus:border-pink-400 focus:outline-none focus:ring-2 focus:ring-pink-100"
-          >
-            {locales.map((value) => (
-              <option key={value} value={value}>
-                {localeShortNames[value]}
-              </option>
-            ))}
-          </select>
+          <div className="relative">
+            <select
+              id="locale-switcher"
+              value={locale}
+              onChange={(event) => changeLocale(event.target.value)}
+              aria-label={labels.language}
+              className="h-9 appearance-none rounded-full border border-slate-200 bg-white py-0 pl-3 pr-8 text-xs font-semibold text-slate-700 transition focus:border-pink-400 focus:outline-none focus:ring-2 focus:ring-pink-100"
+            >
+              {locales.map((value) => (
+                <option key={value} value={value}>
+                  {localeShortNames[value]}
+                </option>
+              ))}
+            </select>
+            <svg aria-hidden="true" viewBox="0 0 20 20" className="pointer-events-none absolute right-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" fill="currentColor">
+              <path fillRule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clipRule="evenodd" />
+            </svg>
+          </div>
 
-          <Link href={accountHref} className="btn-dark h-9 px-4 text-xs">
+          <Link href={accountHref} className="btn-dark h-9 whitespace-nowrap px-4 text-xs shadow-sm">
             {accountLabel}
           </Link>
         </div>
@@ -210,13 +220,17 @@ export function SiteHeader({
               type="search"
               name="q"
               placeholder={labels.searchPlaceholder}
-              className="w-full rounded-l-xl border border-r-0 border-slate-200 bg-slate-50/60 px-3 py-2.5 text-sm focus:border-pink-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-pink-100"
+              className="w-full rounded-l-xl border border-r-0 border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-sm focus:border-pink-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-pink-100"
             />
             <button
               type="submit"
-              className="rounded-r-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700"
+              aria-label={labels.searchLabel}
+              className="grid w-12 place-items-center rounded-r-xl border border-slate-200 bg-white text-slate-600 transition hover:bg-pink-50/50 hover:text-pink-700"
             >
-              {labels.searchLabel}
+              <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+                <circle cx="11" cy="11" r="7" />
+                <path d="M20 20l-3.5-3.5" />
+              </svg>
             </button>
           </form>
 
