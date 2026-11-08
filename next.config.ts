@@ -50,6 +50,11 @@ if (process.env.NEXT_PUBLIC_IMAGE_HOST) {
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  experimental: {
+    serverActions: {
+      allowedOrigins: ["localhost:3000", "localhost:3001", "*.app.github.dev", "*.github.dev"],
+    },
+  },
   outputFileTracingRoot: process.cwd(),
   images: {
     remotePatterns,
