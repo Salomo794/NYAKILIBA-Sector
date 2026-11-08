@@ -109,11 +109,28 @@ async function main() {
       url: OFFICE_PHOTO,
       altEn: OFFICE_ALT_EN,
       altRw: "Abakozi n'abaturage bahagaze imbere y'inyubako y'ibiro by'Umurenge wa Nyakiliba.",
-      altFr: "Personnel et habitants devant le bâtiment du bureau du secteur de Nyakiliba.",
+      altFr: "Personnel et habitants devant le bA�timent du bureau du secteur de Nyakiliba.",
       captionEn: "Nyakiliba Sector office and staff",
       captionRw: "Ibiro by'Umurenge wa Nyakiliba n'abakozi",
       captionFr: "Bureau du secteur de Nyakiliba et son personnel",
       sortOrder: 0,
+      published: true,
+    },
+  });
+
+  await prisma.galleryImage.upsert({
+    where: { id: "seed-gallery-community" },
+    update: {},
+    create: {
+      id: "seed-gallery-community",
+      url: "/uploads/gallery/nyakiliba-community.jpg",
+      altEn: "Nyakiliba Sector community activity photo",
+      altRw: "Ifoto y'igikorwa cy'abaturage mu Murenge wa Nyakiliba",
+      altFr: "Photo d'une activitAc communautaire du secteur de Nyakiliba",
+      captionEn: "Nyakiliba Sector community",
+      captionRw: "Abaturage b'Umurenge wa Nyakiliba",
+      captionFr: "CommunautAc du secteur de Nyakiliba",
+      sortOrder: 1,
       published: true,
     },
   });

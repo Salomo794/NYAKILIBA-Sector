@@ -111,6 +111,8 @@ const rw: Partial<Messages> = {
   "gallery.close": "Funga ifoto",
   "gallery.noImages": "Nta mafoto yaratangazwa.",
   "gallery.imageAlt": "Ifoto y'Umurenge wa Nyakiliba",
+  "gallery.communityPhotoAlt": "Ifoto y'igikorwa cy'abaturage mu Murenge wa Nyakiliba",
+  "gallery.communityPhotoCaption": "Abaturage b'Umurenge wa Nyakiliba",
 
   "contacts.title": "Nimero z'ingenzi",
   "contacts.intro": "Nimero z'ihutirwa n'iz'ingenzi ku baturage n'abashyitsi.",

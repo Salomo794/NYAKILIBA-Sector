@@ -34,6 +34,13 @@ export default async function GalleryPage({ params }: { params: Promise<{ locale
   const messages = getMessages(locale);
   const images = await getGalleryImages();
 
+  const communityPhoto = {
+    id: "community-photo",
+    url: "/uploads/gallery/nyakiliba-community.jpg",
+    alt: messages["gallery.communityPhotoAlt"],
+    caption: messages["gallery.communityPhotoCaption"],
+  };
+
   const officeFromDb = images.find((image) => image.url === SITE.officePhoto);
   const officeItem = {
     id: officeFromDb?.id ?? "sector-office",
@@ -42,10 +49,22 @@ export default async function GalleryPage({ params }: { params: Promise<{ locale
     caption: messages["about.caption"],
   };
 
+  const communityFromDb = images.find((image) => image.url === communityPhoto.url);
+  const communityItem = {
+    ...communityPhoto,
+    id: communityFromDb?.id ?? communityPhoto.id,
+    alt: communityFromDb ? localized(communityFromDb, "alt", locale) : communityPhoto.alt,
+    caption: communityFromDb
+      ? localized(communityFromDb, "caption", locale)
+      : communityPhoto.caption,
+  };
+
+  const staticUrls = new Set([SITE.officePhoto, communityPhoto.url]);
   const items = [
     officeItem,
+    communityItem,
     ...images
-      .filter((image) => image.url !== SITE.officePhoto)
+      .filter((image) => !staticUrls.has(image.url))
       .map((image) => ({
         id: image.id,
         url: image.url,

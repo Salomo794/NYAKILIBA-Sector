@@ -110,6 +110,8 @@ const fr: Partial<Messages> = {
   "gallery.close": "Fermer la photo",
   "gallery.noImages": "Aucune photo n'a encore Ã©tÃ© publiÃ©e.",
   "gallery.imageAlt": "Photo de la galerie du secteur de Nyakiliba",
+  "gallery.communityPhotoAlt": "Photo d'une activitAc communautaire du secteur de Nyakiliba",
+  "gallery.communityPhotoCaption": "CommunautAc du secteur de Nyakiliba",
 
   "contacts.title": "Contacts importants",
   "contacts.intro": "NumÃ©ros d'urgence et contacts clÃ©s pour les habitants et les visiteurs.",
