@@ -23,19 +23,22 @@ export function ServiceCard({
   const formLabel = localized(service, "formLabel", locale) || labels.downloadForm;
 
   return (
-    <article id={`service-${service.slug}`} className="card scroll-mt-24 p-6">
-      <h3 className="text-xl font-extrabold text-ink">{title}</h3>
-      <p className="mt-2 text-sm leading-relaxed text-slate-600">{description}</p>
+    <article
+      id={`service-${service.slug}`}
+      className="card group flex h-full scroll-mt-24 flex-col p-6 transition duration-200 hover:-translate-y-0.5 sm:p-7"
+    >
+      <h3 className="text-xl font-extrabold tracking-tight text-ink">{title}</h3>
+      <p className="mt-2 text-sm leading-6 text-slate-600">{description}</p>
 
       {steps.length > 0 ? (
-        <div className="mt-5 rounded-xl bg-slate-50 p-4">
-          <h4 className="text-xs font-bold uppercase tracking-wide text-slate-600">
+        <div className="mt-5 rounded-xl border border-slate-100 bg-slate-50/80 p-4">
+          <h4 className="text-[0.68rem] font-bold uppercase tracking-[0.14em] text-slate-500">
             {labels.howItWorks}
           </h4>
-          <ol className="mt-3 space-y-2">
+          <ol className="mt-3 space-y-2.5">
             {steps.map((step, index) => (
-              <li key={`${service.id}-${index}`} className="flex gap-3 text-sm text-slate-700">
-                <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-pink-700 text-xs font-bold text-white">
+              <li key={`${service.id}-${index}`} className="flex gap-3 text-sm leading-6 text-slate-700">
+                <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-gradient-to-br from-pink-600 to-pink-700 text-xs font-bold text-white shadow-sm">
                   {index + 1}
                 </span>
                 <span>{step}</span>
@@ -45,18 +48,18 @@ export function ServiceCard({
         </div>
       ) : null}
 
-      <div className="mt-5 flex flex-wrap items-center gap-3">
+      <div className="mt-auto flex flex-wrap items-center gap-3 pt-6">
         {service.formUrl ? (
-          <a href={service.formUrl} className="btn-outline" download>
+          <a href={service.formUrl} className="btn-outline text-xs" download>
             {formLabel}
             <span aria-hidden="true">↓</span>
           </a>
         ) : (
-          <p className="text-xs text-slate-500">{labels.noForm}</p>
+          <p className="text-xs leading-5 text-slate-500">{labels.noForm}</p>
         )}
         <Link
           href={`/${locale}/request-service?service=${encodeURIComponent(service.slug)}`}
-          className="btn-primary"
+          className="btn-primary text-xs"
         >
           {labels.requestService}
         </Link>

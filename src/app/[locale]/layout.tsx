@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
+import { Inter } from "next/font/google";
 import { notFound } from "next/navigation";
+
+const inter = Inter({ subsets: ["latin", "latin-ext"], display: "swap", variable: "--font-inter" });
 import { isLocale, locales, htmlLang, type Locale } from "@/i18n/config";
 import { getMessages } from "@/i18n/dictionaries";
 import { getCurrentUser } from "@/lib/auth/session";
@@ -7,6 +10,7 @@ import { getSiteSettings } from "@/lib/settings";
 import { buildMetadata } from "@/lib/seo";
 import { SiteHeader } from "@/components/site/header";
 import { SiteFooter } from "@/components/site/footer";
+import { BackToTop } from "@/components/site/back-to-top";
 import "@/app/globals.css";
 
 export function generateStaticParams() {
@@ -62,8 +66,8 @@ export default async function LocaleLayout({
   };
 
   return (
-    <html lang={htmlLang[locale]}>
-      <body className="min-h-screen bg-white">
+    <html lang={htmlLang[locale]} className={inter.variable}>
+      <body className="min-h-screen bg-white font-sans">
         <a href="#main-content" className="sr-only-focusable sr-only">
           {messages["header.skip"]}
         </a>
@@ -82,6 +86,7 @@ export default async function LocaleLayout({
           address={settings.address[locale]}
           lastUpdated={settings.lastUpdated}
         />
+        <BackToTop label={messages["common.backToTop"]} />
       </body>
     </html>
   );

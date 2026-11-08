@@ -12,22 +12,22 @@ export function PageHero({
   children?: React.ReactNode;
 }) {
   return (
-    <section className="relative overflow-hidden bg-ink text-white">
+    <section className="relative overflow-hidden border-b border-white/5 bg-gradient-to-b from-slate-900 via-ink to-slate-900 text-white">
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-[radial-gradient(circle_at_15%_20%,rgba(212,63,118,0.55),transparent_45%),radial-gradient(circle_at_85%_10%,rgba(242,194,48,0.35),transparent_40%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_12%_10%,rgba(212,63,118,0.38),transparent_42%),radial-gradient(ellipse_at_88%_0%,rgba(242,194,48,0.22),transparent_38%),linear-gradient(to_bottom,transparent,rgba(15,23,42,0.35))]"
       />
-      <div className="container-page relative py-12 sm:py-16">
+      <div className="container-page relative py-14 sm:py-16 lg:py-20">
         {eyebrow ? (
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-sunshine-300">
+          <p className="inline-flex items-center rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[0.68rem] font-bold uppercase tracking-[0.16em] text-sunshine-200">
             {eyebrow}
           </p>
         ) : null}
-        <h1 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">
+        <h1 className="mt-4 max-w-4xl text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">
           {title}
         </h1>
         {lead ? (
-          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base">
+          <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-300 sm:text-base">
             {lead}
           </p>
         ) : null}

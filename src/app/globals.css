@@ -13,15 +13,16 @@
   }
 
   body {
-    @apply bg-white text-ink antialiased;
+    @apply bg-slate-50/30 text-ink antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 
   ::selection {
-    @apply bg-sunshine-300 text-ink;
+    @apply bg-sunshine-200 text-ink;
   }
 
   :focus-visible {
-    outline: 3px solid #d43f76;
+    outline: 2px solid #d43f76;
     outline-offset: 2px;
   }
 
@@ -29,6 +30,7 @@
   h2,
   h3 {
     text-wrap: balance;
+    letter-spacing: -0.015em;
   }
 
   p {
@@ -42,19 +44,19 @@
   }
 
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold transition focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60;
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold tracking-tight transition duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-500/40 disabled:cursor-not-allowed disabled:opacity-60;
   }
 
   .btn-primary {
-    @apply btn bg-sunshine-400 text-ink shadow-soft hover:bg-sunshine-300;
+    @apply btn bg-sunshine-400 text-ink shadow-soft hover:-translate-y-px hover:bg-sunshine-300 hover:shadow-card active:translate-y-0;
   }
 
   .btn-dark {
-    @apply btn bg-ink text-white hover:bg-slate-800;
+    @apply btn bg-ink text-white shadow-soft hover:-translate-y-px hover:bg-slate-800 hover:shadow-card active:translate-y-0;
   }
 
   .btn-outline {
-    @apply btn border border-slate-300 bg-white text-ink hover:border-pink-400 hover:text-pink-700;
+    @apply btn border border-slate-300 bg-white/90 text-ink hover:border-pink-300 hover:bg-pink-50/40 hover:text-pink-700;
   }
 
   .btn-ghost {
@@ -66,27 +68,30 @@
   }
 
   .card {
-    @apply rounded-2xl border border-slate-100 bg-white shadow-card;
+    @apply rounded-2xl border border-slate-200/70 bg-white shadow-soft transition-all duration-200;
+  }
+  .card:hover {
+    @apply border-slate-200 shadow-card;
   }
 
   .section {
-    @apply py-14 sm:py-20;
+    @apply py-16 sm:py-20 lg:py-24;
   }
 
   .section-alt {
-    @apply bg-slate-50;
+    @apply border-y border-slate-200/60 bg-gradient-to-b from-slate-50 to-white;
   }
 
   .eyebrow {
-    @apply text-xs font-bold uppercase tracking-[0.18em] text-pink-700;
+    @apply inline-flex items-center rounded-full bg-pink-50 px-3 py-1 text-[0.68rem] font-bold uppercase tracking-[0.16em] text-pink-700 ring-1 ring-inset ring-pink-100;
   }
 
   .section-title {
-    @apply mt-2 text-2xl font-extrabold tracking-tight text-ink sm:text-3xl;
+    @apply mt-3 text-2xl font-extrabold tracking-tight text-ink sm:text-3xl lg:text-[2rem];
   }
 
   .section-lead {
-    @apply mt-3 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base;
+    @apply mt-3 max-w-2xl text-sm leading-7 text-slate-600 sm:text-base;
   }
 
   .label {
@@ -94,7 +99,7 @@
   }
 
   .input {
-    @apply block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-ink shadow-sm transition placeholder:text-slate-400 focus:border-pink-500 focus:outline-none focus:ring-2 focus:ring-pink-200;
+    @apply block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-ink shadow-sm transition placeholder:text-slate-400 focus:border-pink-500 focus:outline-none focus:ring-4 focus:ring-pink-100;
   }
 
   .input-error {
