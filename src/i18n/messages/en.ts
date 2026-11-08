@@ -71,6 +71,8 @@ const en = {
   "leadership.intro": "The people who serve residents at the Nyakiliba Sector office.",
   "leadership.placeholder": "[Placeholder name]",
   "leadership.bioPlaceholder": "[Placeholder: add a short biography.]",
+  "leadership.resourcesTitle": "Useful links for leaders",
+  "leadership.resourcesIntro": "Official portals and websites used by sector leadership and staff.",
 
   "services.title": "Services",
   "services.intro": "Find the service you need and follow the steps below.",
@@ -233,6 +235,7 @@ const en = {
   "footer.admin": "Staff login",
   "footer.tagline": "our better choice",
   "footer.followUs": "Follow us",
+  "footer.leaderLinks": "Leader resources",
 
   "common.readMore": "Read more",
   "common.viewAll": "View all",
@@ -610,6 +613,14 @@ const en = {
   "ai.ask": "Ask",
   "ai.asking": "Thinking...",
   "ai.disclaimer": "This AI assistant provides information based on approved sector data. For official matters, please contact the sector office directly.",
+
+  "pwa.offline": "Offline",
+  "pwa.offlineTitle": "You're offline",
+  "pwa.offlineDescription": "You appear to be offline. Some pages may still work using cached data.",
+  "pwa.tryAgain": "Try again",
+  "pwa.offlineNotice": "You are offline. Changes may not be saved until you reconnect.",
+  "pwa.install": "Install app",
+  "pwa.installed": "App installed",
 } as const;
 
 export default en;

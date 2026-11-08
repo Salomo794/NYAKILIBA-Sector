@@ -71,6 +71,8 @@ const fr: Partial<Messages> = {
   "leadership.intro": "Les personnes qui servent les habitants au bureau du secteur de Nyakiliba.",
   "leadership.placeholder": "[Placeholder : nom]",
   "leadership.bioPlaceholder": "[Placeholder : ajouter une courte biographie.]",
+  "leadership.resourcesTitle": "Liens utiles pour les responsables",
+  "leadership.resourcesIntro": "Portails et sites officiels utilisés par la direction et le personnel du secteur.",
 
   "services.title": "Services",
   "services.intro": "Trouvez le service dont vous avez besoin et suivez les Ã©tapes ci-dessous.",
@@ -234,6 +236,7 @@ const fr: Partial<Messages> = {
   "footer.admin": "Connexion du personnel",
   "footer.tagline": "notre meilleur choix",
   "footer.followUs": "Suivez-nous",
+  "footer.leaderLinks": "Ressources des responsables",
 
   "common.readMore": "Lire la suite",
   "common.viewAll": "Tout voir",
@@ -456,6 +459,14 @@ const fr: Partial<Messages> = {
   "ai.ask": "Demander",
   "ai.asking": "RÃ©flexion...",
   "ai.disclaimer": "Cet assistant IA fournit des informations basÃ©es sur des donnÃ©es sectorielles approuvÃ©es. Pour les affaires officielles, veuillez contacter le bureau du secteur directement.",
+
+  "pwa.offline": "Hors ligne",
+  "pwa.offlineTitle": "Vous Ãates hors ligne",
+  "pwa.offlineDescription": "Vous paraÃ®tre hors ligne. Certaines pages fonctionnent encore avec les donnÃ©es en cache.",
+  "pwa.tryAgain": "Essayer encore",
+  "pwa.offlineNotice": "Vous Ãates hors ligne. Les modifications pourraient ne pas Ãatre enregistrÃ©es jusqu''Ã ce que vous vous reconnectiez.",
+  "pwa.install": "Installer l'application",
+  "pwa.installed": "Application installÃ©e",
 } as const;
 
 export default fr;

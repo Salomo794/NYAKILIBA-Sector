@@ -67,6 +67,8 @@ export function SiteFooter({
     { key: "x" as const, href: SITE.social.x, label: "X" },
   ].filter((item) => item.href && item.href !== "https://wa.me/");
 
+  const leaderLinks = SITE.leaderLinks.filter((item) => item.href && item.label);
+
   return (
     <footer className="mt-16 border-t border-white/5 bg-ink text-slate-300">
       <div className="container-page grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr]">
@@ -104,6 +106,28 @@ export function SiteFooter({
                   </a>
                 ))}
               </div>
+            </div>
+          ) : null}
+          {leaderLinks.length > 0 ? (
+            <div className="mt-5">
+              <h2 className="text-xs font-bold uppercase tracking-[0.16em] text-white">
+                {messages["footer.leaderLinks"]}
+              </h2>
+              <ul className="mt-2.5 space-y-1.5 text-sm">
+                {leaderLinks.map((link) => (
+                  <li key={link.href}>
+                    <a
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-slate-300 transition hover:text-sunshine-300 hover:underline"
+                    >
+                      <span className="truncate">{link.label}</span>
+                      <span aria-hidden="true" className="text-slate-500">↗</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </div>
           ) : null}
         </div>

@@ -15,6 +15,10 @@ export const SITE = {
     whatsapp: "https://wa.me/", // replace with number, e.g. https://wa.me/2507XXXXXXXX
     x: "https://x.com/", // replace with official profile URL
   },
+  // External websites/tools used by leaders or staff. Add { label, href } entries as needed.
+  leaderLinks: [
+    // { label: "Example portal", href: "https://example.gov.rw" },
+  ] as ReadonlyArray<{ label: string; href: string }>,
 } as const;
 
 export type NavItem = {

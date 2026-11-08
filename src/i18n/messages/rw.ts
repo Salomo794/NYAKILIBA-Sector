@@ -73,6 +73,8 @@ const rw: Partial<Messages> = {
   "leadership.intro": "Abantu bakorera abaturage mu biro by'Umurenge wa Nyakiliba.",
   "leadership.placeholder": "[Placeholder: amazina]",
   "leadership.bioPlaceholder": "[Placeholder: shyiramo amakuru magufi ku muntu.]",
+  "leadership.resourcesTitle": "Amasano y'ingirakamaro ku bayobozi",
+  "leadership.resourcesIntro": "Imbuga n'ibikoresho bikoreshwa n'ubuyobozi n'abakozi b'umurenge.",
 
   "services.title": "Serivisi",
   "services.intro": "Shakisha serivisi ukeneye kandi ukurikize intambwe ziri hasi.",
@@ -234,6 +236,7 @@ const rw: Partial<Messages> = {
   "footer.admin": "Injira y'abakozi",
   "footer.tagline": "ihitamo ryacu ryiza",
   "footer.followUs": "Dukurikire",
+  "footer.leaderLinks": "Amasano y'abayobozi",
 
   "common.readMore": "Soma byinshi",
   "common.viewAll": "Reba byose",
@@ -456,6 +459,14 @@ const rw: Partial<Messages> = {
   "ai.ask": "Menya",
   "ai.asking": "Bikoresha...",
   "ai.disclaimer": "Umusatsi w'AI atanga ibisobanuro birengerezwa n'imisebantwanigaba y'umurenge. Mu ibikorwa bishya, vugana n'ibiro by'umurenge.",
+
+  "pwa.offline": "Ubuzima bw'umwijima",
+  "pwa.offlineTitle": "Urafatye urutoke",
+  "pwa.offlineDescription": "Urafatye urutoke. Ibi bifite imbere bikoresheje kuri data yashoboye.",
+  "pwa.tryAgain": "Sonyamara",
+  "pwa.offlineNotice": "Urafatye urutoke. Ibishobora kuba bintu bikurikirana ukomeye ku rwakira.",
+  "pwa.install": "Install app",
+  "pwa.installed": "App installed",
 } as const;
 
 export default rw;
