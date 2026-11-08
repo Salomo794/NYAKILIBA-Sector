@@ -7,6 +7,8 @@ import { requireStaff } from "@/lib/auth/session";
 import { getCsrfToken } from "@/lib/auth/csrf";
 import { logoutAction } from "@/actions/auth";
 import { AdminNav } from "@/components/admin/admin-nav";
+import { AdminThemeToggle } from "@/components/admin/theme-toggle";
+import { prisma } from "@/lib/db";
 
 export const dynamic = "force-dynamic";
 
@@ -23,11 +25,19 @@ export default async function AdminLayout({
   const messages = getMessages(locale);
   const user = await requireStaff(locale, `/${locale}/admin`);
   const csrf = await getCsrfToken();
+  const [unreadMessages, openRequests] =
+    user.role === "ADMIN"
+      ? await Promise.all([
+          prisma.message.count({ where: { status: "NEW" } }),
+          prisma.serviceRequest.count({ where: { status: { not: "DONE" } } }),
+        ])
+      : [0, 0];
+  const badges = { "/admin/messages": unreadMessages, "/admin/requests": openRequests };
   const roleMessage =
     user.role === "ADMIN" ? messages["admin.roleAdmin"] : messages["admin.roleStaff"];
 
   return (
-    <div className="border-t border-slate-200 bg-slate-100/70">
+    <div id="admin-root" className="admin-root border-t border-slate-200 bg-slate-100/70">
       <div className="container-page flex flex-col gap-6 py-6 lg:flex-row lg:gap-8">
         <aside className="lg:w-64 lg:shrink-0">
           <div className="card p-4 lg:sticky lg:top-24">
@@ -48,7 +58,7 @@ export default async function AdminLayout({
             </p>
             <div className="mt-3 overflow-x-auto lg:overflow-visible">
               <div className="min-w-max lg:min-w-0">
-                <AdminNav locale={locale} messages={messages} role={user.role} />
+                <AdminNav locale={locale} messages={messages} role={user.role} badges={badges} />
               </div>
             </div>
             <div className="mt-5 border-t border-slate-200 px-3 pt-4">
@@ -60,6 +70,10 @@ export default async function AdminLayout({
                   {messages["nav.account"]}
                 </Link>
               </div>
+              <AdminThemeToggle
+                darkLabel={messages["admin.themeDark"]}
+                lightLabel={messages["admin.themeLight"]}
+              />
               <form action={logoutAction} className="mt-3">
                 <input type="hidden" name="csrf" value={csrf} />
                 <input type="hidden" name="locale" value={locale} />

@@ -42,6 +42,10 @@ export default async function AdminDashboardPage({
   const messages = getMessages(locale);
   const user = await requireStaff(locale, `/${locale}/admin`);
   const admin = isAdmin(user.role);
+  const ACTIVITY_DAYS = 14;
+  const activityStart = new Date();
+  activityStart.setUTCHours(0, 0, 0, 0);
+  activityStart.setUTCDate(activityStart.getUTCDate() - (ACTIVITY_DAYS - 1));
 
   const [
     newMessages,
@@ -51,6 +55,8 @@ export default async function AdminDashboardPage({
     recentMessages,
     recentRequests,
     statusGroups,
+    activityMessages,
+    activityRequests,
   ] = await Promise.all([
     admin ? prisma.message.count({ where: { status: "NEW" } }) : Promise.resolve(0),
     admin
@@ -71,7 +77,36 @@ export default async function AdminDashboardPage({
     admin
       ? prisma.serviceRequest.groupBy({ by: ["status"], _count: { _all: true } })
       : Promise.resolve([]),
+    admin
+      ? prisma.message.findMany({
+          where: { createdAt: { gte: activityStart } },
+          select: { createdAt: true },
+        })
+      : Promise.resolve([]),
+    admin
+      ? prisma.serviceRequest.findMany({
+          where: { createdAt: { gte: activityStart } },
+          select: { createdAt: true },
+        })
+      : Promise.resolve([]),
   ]);
+
+  const dayKey = (date: Date) => date.toISOString().slice(0, 10);
+  const activity = Array.from({ length: ACTIVITY_DAYS }, (_, index) => {
+    const day = new Date(activityStart.getTime() + index * 86_400_000);
+    const key = dayKey(day);
+    return {
+      key,
+      day,
+      messages: activityMessages.filter((item) => dayKey(item.createdAt) === key).length,
+      requests: activityRequests.filter((item) => dayKey(item.createdAt) === key).length,
+    };
+  });
+  const activityMax = Math.max(
+    1,
+    ...activity.map((item) => Math.max(item.messages, item.requests)),
+  );
+  const activityTotal = activity.reduce((sum, item) => sum + item.messages + item.requests, 0);
 
   const statusOrder = ["RECEIVED", "IN_PROGRESS", "DONE"] as const;
   const statusCounts = statusOrder.map((key) => ({
@@ -174,6 +209,64 @@ export default async function AdminDashboardPage({
           </Link>
         ))}
       </section>
+
+      {admin ? (
+        <section className="card mt-6 p-5">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h2 className="text-lg font-bold text-ink">{messages["admin.activity"]}</h2>
+            <div className="flex items-center gap-4 text-xs text-slate-600">
+              <span className="flex items-center gap-1.5">
+                <span className="h-2.5 w-2.5 rounded-full bg-pink-500" />
+                {messages["admin.activityMessages"]}
+              </span>
+              <span className="flex items-center gap-1.5">
+                <span className="h-2.5 w-2.5 rounded-full bg-sunshine-400" />
+                {messages["admin.activityRequests"]}
+              </span>
+            </div>
+          </div>
+          {activityTotal === 0 ? (
+            <p className="mt-4 text-sm text-slate-500">{messages["common.noItems"]}</p>
+          ) : (
+            <ul className="mt-5 flex h-40 items-end gap-1.5 sm:gap-2" role="list">
+              {activity.map((item) => (
+                <li
+                  key={item.key}
+                  className="flex h-full min-w-0 flex-1 flex-col items-center justify-end gap-1"
+                  title={`${formatDate(item.day, locale)}: ${item.messages} / ${item.requests}`}
+                >
+                  <span className="sr-only">
+                    {formatDate(item.day, locale)}: {messages["admin.activityMessages"]}{" "}
+                    {item.messages}, {messages["admin.activityRequests"]} {item.requests}
+                  </span>
+                  <div
+                    className="flex h-full w-full items-end justify-center gap-0.5"
+                    aria-hidden="true"
+                  >
+                    <span
+                      className="w-full max-w-[14px] rounded-t bg-pink-500"
+                      style={{
+                        height: `${(item.messages / activityMax) * 100}%`,
+                        minHeight: item.messages ? 4 : 0,
+                      }}
+                    />
+                    <span
+                      className="w-full max-w-[14px] rounded-t bg-sunshine-400"
+                      style={{
+                        height: `${(item.requests / activityMax) * 100}%`,
+                        minHeight: item.requests ? 4 : 0,
+                      }}
+                    />
+                  </div>
+                  <span className="text-[0.65rem] tabular-nums text-slate-400" aria-hidden="true">
+                    {item.day.getUTCDate()}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      ) : null}
 
       {admin && statusTotal > 0 ? (
         <section className="card mt-6 p-5">

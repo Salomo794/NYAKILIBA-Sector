@@ -13,10 +13,12 @@ export function AdminNav({
   locale,
   messages,
   role,
+  badges = {},
 }: {
   locale: Locale;
   messages: Messages;
   role: Role;
+  badges?: Record<string, number>;
 }) {
   const pathname = usePathname();
   const items = adminNav.filter((item) => item.roles.includes(role));
@@ -40,7 +42,18 @@ export function AdminNav({
             )}
           >
             <AdminIcon name={item.href} className="shrink-0" />
-            <span>{messages[item.labelKey]}</span>
+            <span className="flex-1">{messages[item.labelKey]}</span>
+            {badges[item.href] ? (
+              <span
+                className={cn(
+                  "min-w-[1.5rem] rounded-full px-2 py-0.5 text-center text-xs font-bold tabular-nums",
+                  active ? "bg-white text-pink-700" : "bg-pink-600 text-white",
+                )}
+              >
+                {badges[item.href]}
+                <span className="sr-only"> {messages["admin.unread"]}</span>
+              </span>
+            ) : null}
           </Link>
         );
       })}

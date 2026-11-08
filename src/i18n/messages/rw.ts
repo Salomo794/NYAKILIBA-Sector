@@ -306,6 +306,12 @@ const rw: Partial<Messages> = {
   "admin.requestsIntro": "Ibisabwa byatanzwe n'abaturage.",
   "admin.usersIntro": "Cunga abakoresha urubuga n'uburenganzira bwabo.",
   "admin.settingsIntro": "Aya makuru agaragara ku rubuga rusange.",
+  "admin.activity": "Ibikorwa, iminsi 14 ishize",
+  "admin.activityMessages": "Ubutumwa",
+  "admin.activityRequests": "Ibyifuzo",
+  "admin.themeDark": "Uburyo bw'umwijima",
+  "admin.themeLight": "Uburyo bw'urumuri",
+  "admin.unread": "bitarasomwa",
 } as const;
 
 export default rw;

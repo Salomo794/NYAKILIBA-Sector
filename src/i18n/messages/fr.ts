@@ -306,6 +306,12 @@ const fr: Partial<Messages> = {
   "admin.requestsIntro": "Demandes de service soumises par les habitants.",
   "admin.usersIntro": "Gérez l'accès au site et les permissions.",
   "admin.settingsIntro": "Ces valeurs apparaissent sur le site public.",
+  "admin.activity": "Activité, 14 derniers jours",
+  "admin.activityMessages": "Messages",
+  "admin.activityRequests": "Demandes",
+  "admin.themeDark": "Mode sombre",
+  "admin.themeLight": "Mode clair",
+  "admin.unread": "non lus",
 } as const;
 
 export default fr;

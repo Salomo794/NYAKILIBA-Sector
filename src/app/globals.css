@@ -224,3 +224,60 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Dark theme, scoped to the admin area and toggled from the sidebar */
+.admin-root.admin-dark {
+  color-scheme: dark;
+  background-color: #12151c;
+  border-color: #2a3040;
+  color: #e6e9f0;
+}
+.admin-dark .card,
+.admin-dark .bg-white {
+  background-color: #1b2030;
+  border-color: #2a3040;
+}
+.admin-dark .bg-slate-50,
+.admin-dark .bg-slate-100,
+.admin-dark thead th {
+  background-color: #222839 !important;
+}
+.admin-dark .admin-shell tbody tr:nth-child(even) {
+  background-color: rgba(255, 255, 255, 0.025);
+}
+.admin-dark .admin-shell tbody tr:hover {
+  background-color: rgba(212, 63, 118, 0.12);
+}
+.admin-dark .text-ink,
+.admin-dark .text-slate-700,
+.admin-dark .text-slate-800,
+.admin-dark .text-slate-900 {
+  color: #eef0f5;
+}
+.admin-dark .text-slate-600,
+.admin-dark .text-slate-500 {
+  color: #aab2c3;
+}
+.admin-dark .text-slate-400 {
+  color: #8591a8;
+}
+.admin-dark .border-slate-200,
+.admin-dark .border-slate-100,
+.admin-dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]) {
+  border-color: #2a3040;
+}
+.admin-dark .input,
+.admin-dark .select,
+.admin-dark .textarea {
+  background-color: #12151c;
+  border-color: #353d52;
+  color: #eef0f5;
+}
+.admin-dark .hover\:bg-pink-50:hover,
+.admin-dark .hover\:bg-slate-50:hover {
+  background-color: rgba(212, 63, 118, 0.14);
+}
+.admin-dark .text-pink-700,
+.admin-dark .link {
+  color: #f08db0;
+}
