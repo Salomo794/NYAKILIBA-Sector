@@ -281,3 +281,7 @@
 .admin-dark .link {
   color: #f08db0;
 }
+.admin-dark .badge-slate {
+  background-color: #38405a !important;
+  color: #dfe3ee;
+}
