@@ -69,6 +69,11 @@
     @apply rounded-2xl border border-slate-100 bg-white shadow-card;
   }
 
+  a.card,
+  .card.group {
+    @apply transition duration-200 hover:shadow-[0_10px_32px_rgba(31,36,48,0.14)];
+  }
+
   .section {
     @apply py-14 sm:py-20;
   }
@@ -83,6 +88,11 @@
 
   .section-title {
     @apply mt-2 text-2xl font-extrabold tracking-tight text-ink sm:text-3xl;
+  }
+
+  .section-title::after {
+    content: "";
+    @apply mt-3 block h-1 w-12 rounded-full bg-sunshine-400;
   }
 
   .section-lead {
@@ -284,4 +294,15 @@
 .admin-dark .badge-slate {
   background-color: #38405a !important;
   color: #dfe3ee;
+}
+
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff !important;
+  }
 }

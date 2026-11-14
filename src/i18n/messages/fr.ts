@@ -312,6 +312,7 @@ const fr: Partial<Messages> = {
   "admin.themeDark": "Mode sombre",
   "admin.themeLight": "Mode clair",
   "admin.unread": "non lus",
+  "common.backToTop": "Retour en haut",
 } as const;
 
 export default fr;

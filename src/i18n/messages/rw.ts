@@ -312,6 +312,7 @@ const rw: Partial<Messages> = {
   "admin.themeDark": "Uburyo bw'umwijima",
   "admin.themeLight": "Uburyo bw'urumuri",
   "admin.unread": "bitarasomwa",
+  "common.backToTop": "Subira hejuru",
 } as const;
 
 export default rw;

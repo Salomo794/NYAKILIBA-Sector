@@ -7,6 +7,8 @@ import { getSiteSettings } from "@/lib/settings";
 import { buildMetadata } from "@/lib/seo";
 import { SiteHeader } from "@/components/site/header";
 import { SiteFooter } from "@/components/site/footer";
+import { BackToTop } from "@/components/site/back-to-top";
+import { SITE } from "@/lib/site";
 import "@/app/globals.css";
 
 export function generateStaticParams() {
@@ -61,6 +63,19 @@ export default async function LocaleLayout({
     signOut: messages["common.signOut"],
   };
 
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "GovernmentOrganization",
+    name: messages["site.name"],
+    slogan: messages["site.tagline"],
+    url: `${baseUrl}/${locale}`,
+    image: `${baseUrl}${SITE.officePhoto}`,
+    address: { "@type": "PostalAddress", addressCountry: "RW", addressLocality: "Nyakiliba" },
+    ...(settings.contactEmail ? { email: settings.contactEmail } : {}),
+    ...(settings.contactPhone ? { telephone: settings.contactPhone } : {}),
+  };
+
   return (
     <html lang={htmlLang[locale]}>
       <body className="min-h-screen bg-white">
@@ -72,6 +87,10 @@ export default async function LocaleLayout({
           labels={labels}
           user={user ? { name: user.name, role: user.role } : null}
         />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+        />
         <main id="main-content">{children}</main>
         <SiteFooter
           locale={locale}
@@ -82,6 +101,7 @@ export default async function LocaleLayout({
           address={settings.address[locale]}
           lastUpdated={settings.lastUpdated}
         />
+        <BackToTop label={messages["common.backToTop"]} />
       </body>
     </html>
   );

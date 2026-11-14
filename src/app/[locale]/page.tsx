@@ -13,6 +13,7 @@ import { NewsCard } from "@/components/site/news-card";
 import { EventList } from "@/components/site/event-list";
 import { ServiceCard } from "@/components/site/service-card";
 import { EmptyState, SectionHeading } from "@/components/site/page-hero";
+import { AdminIcon } from "@/components/admin/icons";
 
 export const dynamic = "force-dynamic";
 
@@ -41,12 +42,42 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   ]);
 
   const quickLinks = [
-    { href: "/about", title: messages["nav.about"], text: messages["about.intro"] },
-    { href: "/services", title: messages["nav.services"], text: messages["services.intro"] },
-    { href: "/news", title: messages["nav.news"], text: messages["news.intro"] },
-    { href: "/events", title: messages["nav.events"], text: messages["events.intro"] },
-    { href: "/gallery", title: messages["nav.gallery"], text: messages["gallery.intro"] },
-    { href: "/contact", title: messages["nav.contact"], text: messages["contact.intro"] },
+    {
+      href: "/about",
+      icon: "/admin/leaders",
+      title: messages["nav.about"],
+      text: messages["about.intro"],
+    },
+    {
+      href: "/services",
+      icon: "/admin/services",
+      title: messages["nav.services"],
+      text: messages["services.intro"],
+    },
+    {
+      href: "/news",
+      icon: "/admin/news",
+      title: messages["nav.news"],
+      text: messages["news.intro"],
+    },
+    {
+      href: "/events",
+      icon: "/admin/events",
+      title: messages["nav.events"],
+      text: messages["events.intro"],
+    },
+    {
+      href: "/gallery",
+      icon: "/admin/gallery",
+      title: messages["nav.gallery"],
+      text: messages["gallery.intro"],
+    },
+    {
+      href: "/contact",
+      icon: "/admin/messages",
+      title: messages["nav.contact"],
+      text: messages["contact.intro"],
+    },
   ];
 
   const stats = [
@@ -140,9 +171,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                   </h3>
                   <span
                     aria-hidden="true"
-                    className="grid h-8 w-8 place-items-center rounded-full bg-sunshine-100 text-sunshine-700"
+                    className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-sunshine-100 text-sunshine-700 transition group-hover:bg-pink-600 group-hover:text-white"
                   >
-                    →
+                    <AdminIcon name={link.icon} />
                   </span>
                 </div>
                 <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-slate-600">

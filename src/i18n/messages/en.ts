@@ -235,6 +235,7 @@ const en = {
   "common.viewAll": "View all",
   "common.learnMore": "Learn more",
   "common.close": "Close",
+  "common.backToTop": "Back to top",
   "common.search": "Search",
   "common.save": "Save",
   "common.cancel": "Cancel",
