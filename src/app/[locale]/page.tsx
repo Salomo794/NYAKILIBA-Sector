@@ -88,7 +88,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
   return (
     <>
-      <section className="relative isolate flex min-h-[76vh] items-center overflow-hidden bg-ink">
+      <section className="relative isolate flex min-h-[80vh] items-center overflow-hidden bg-ink">
         <Image
           src={SITE.officePhoto}
           alt={messages["site.officeAlt"]}
@@ -101,7 +101,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           aria-hidden="true"
           className="absolute inset-0 bg-gradient-to-b from-ink/60 via-ink/55 to-ink/90"
         />
-        <div className="container-page relative py-20 text-center text-white sm:py-28">
+        <div className="container-page relative pb-32 pt-20 text-center text-white sm:pb-36 sm:pt-28">
           <p className="mx-auto inline-flex rounded-full border border-sunshine-300/60 bg-ink/40 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-sunshine-300">
             {messages["home.heroTagline"]}
           </p>
@@ -125,6 +125,23 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </div>
       </section>
 
+      <section aria-label={messages["about.title"]} className="relative z-10 -mt-16 sm:-mt-20">
+        <div className="container-page">
+          <dl className="card grid divide-y divide-slate-100 overflow-hidden sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+            {stats.map((stat) => (
+              <div key={stat.label} className="px-6 py-6 text-center">
+                <dd className="text-3xl font-black tabular-nums text-pink-700 sm:text-4xl">
+                  {stat.value}
+                </dd>
+                <dt className="mt-1 text-xs font-bold uppercase tracking-wider text-slate-500">
+                  {stat.label}
+                </dt>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
       <section className="section">
         <div className="container-page grid items-center gap-10 lg:grid-cols-[1.2fr_1fr]">
           <div>
@@ -140,13 +157,37 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               </Link>
             </div>
           </div>
-          <div className="grid gap-4 sm:grid-cols-3 lg:grid-cols-1">
-            {stats.map((stat) => (
-              <div key={stat.label} className="card border-l-4 border-l-pink-600 p-5">
-                <p className="text-3xl font-black text-pink-700">{stat.value}</p>
-                <p className="mt-1 text-sm font-semibold text-slate-600">{stat.label}</p>
+          <div className="card border-t-4 border-t-sunshine-400 p-6">
+            <h3 className="text-lg font-extrabold text-ink">{messages["footer.contact"]}</h3>
+            <dl className="mt-4 space-y-4 text-sm">
+              <div>
+                <dt className="text-xs font-bold uppercase tracking-wide text-slate-500">
+                  {messages["contact.address"]}
+                </dt>
+                <dd className="mt-0.5 text-slate-700">{settings.address[locale]}</dd>
               </div>
-            ))}
+              <div>
+                <dt className="text-xs font-bold uppercase tracking-wide text-slate-500">
+                  {messages["footer.hours"]}
+                </dt>
+                <dd className="mt-0.5 text-slate-700">{settings.hours[locale]}</dd>
+              </div>
+              {settings.contactPhone ? (
+                <div>
+                  <dt className="text-xs font-bold uppercase tracking-wide text-slate-500">
+                    {messages["contact.call"]}
+                  </dt>
+                  <dd className="mt-0.5">
+                    <a
+                      href={`tel:${settings.contactPhone.replace(/\s+/g, "")}`}
+                      className="font-semibold text-pink-700 hover:underline"
+                    >
+                      {settings.contactPhone}
+                    </a>
+                  </dd>
+                </div>
+              ) : null}
+            </dl>
           </div>
         </div>
       </section>
