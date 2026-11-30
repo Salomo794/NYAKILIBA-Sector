@@ -716,3 +716,32 @@ export async function updateSettingsAction(
   revalidatePath(`/${locale}/admin/settings`);
   return { status: "success", message: messages["admin.savedMessage"] };
 }
+
+export async function deleteUserAction(
+  _previous: ActionState,
+  formData: FormData,
+): Promise<ActionState> {
+  const guard = await begin(formData);
+  if (!guard.ok) return guard.state;
+  if (!isAdmin(guard.user.role)) return permissionDenied(guard.messages);
+  const raw = formDataToObject(formData);
+  if (!raw.id) return { status: "error", message: guard.messages["common.error"] };
+
+  // An admin cannot delete their own account; always keep at least one active admin.
+  if (raw.id === guard.user.id) {
+    return { status: "error", message: guard.messages["admin.unauthorized"] };
+  }
+
+  const target = await prisma.user.findUnique({ where: { id: raw.id } });
+  if (!target) return { status: "error", message: guard.messages["common.notFound"] };
+
+  if (target.role === "ADMIN" && target.isActive) {
+    const adminCount = await prisma.user.count({ where: { role: "ADMIN", isActive: true } });
+    if (adminCount <= 1) return { status: "error", message: guard.messages["admin.unauthorized"] };
+  }
+
+  await prisma.user.delete({ where: { id: target.id } });
+
+  revalidatePath(`/${guard.locale}/admin/users`);
+  return { status: "success", message: guard.messages["admin.deletedMessage"] };
+}

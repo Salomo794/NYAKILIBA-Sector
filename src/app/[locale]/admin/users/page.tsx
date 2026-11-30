@@ -9,6 +9,9 @@ import { requireAdmin } from "@/lib/auth/session";
 import { formatDate } from "@/lib/utils";
 import { AdminPageHeader, AdminTableShell } from "@/components/admin/admin-page-header";
 import { AdminSearchForm, AdminPagination } from "@/components/admin/admin-toolbar";
+import { AdminDeleteForm } from "@/components/admin/admin-form";
+import { getCsrfToken } from "@/lib/auth/csrf";
+import { deleteUserAction } from "@/actions/admin";
 
 export const dynamic = "force-dynamic";
 
@@ -60,7 +63,7 @@ export default async function AdminUsersPage({
       }
     : {};
 
-  const [total, items] = await Promise.all([
+  const [total, items, csrf] = await Promise.all([
     prisma.user.count({ where }),
     prisma.user.findMany({
       where,
@@ -68,6 +71,7 @@ export default async function AdminUsersPage({
       skip: (page - 1) * PAGE_SIZE,
       take: PAGE_SIZE,
     }),
+    getCsrfToken(),
   ]);
   const pageCount = Math.max(1, Math.ceil(total / PAGE_SIZE));
 
@@ -116,9 +120,17 @@ export default async function AdminUsersPage({
                 </td>
                 <td className="px-4 py-3 text-slate-500">{formatDate(item.createdAt, locale)}</td>
                 <td className="px-4 py-3 text-right">
-                  <Link href={`/${locale}/admin/users/${item.id}`} className="link">
-                    {messages["common.edit"]}
-                  </Link>
+                  <div className="flex flex-wrap items-center justify-end gap-3">
+                    <Link href={`/${locale}/admin/users/${item.id}`} className="link">
+                      {messages["common.edit"]}
+                    </Link>
+                    <AdminDeleteForm
+                      action={deleteUserAction}
+                      hidden={{ csrf, locale, id: item.id }}
+                      label={messages["common.delete"]}
+                      confirmText={messages["common.confirmDelete"]}
+                    />
+                  </div>
                 </td>
               </tr>
             ))}
