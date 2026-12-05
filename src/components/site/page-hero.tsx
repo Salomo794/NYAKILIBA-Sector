@@ -12,18 +12,22 @@ export function PageHero({
   children?: React.ReactNode;
 }) {
   return (
-    <section className="relative overflow-hidden bg-ink text-white">
+    <section className="relative overflow-hidden border-b border-brand-900/40 bg-brand-900 text-white">
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-[radial-gradient(circle_at_15%_20%,rgba(212,63,118,0.55),transparent_45%),radial-gradient(circle_at_85%_10%,rgba(242,194,48,0.35),transparent_40%)]"
+        className="absolute inset-0 bg-[radial-gradient(circle_at_12%_-10%,rgba(220,171,47,0.18),transparent_45%),linear-gradient(120deg,rgba(22,38,60,0.9),rgba(29,51,80,0.75))]"
       />
-      <div className="container-page relative py-12 sm:py-16">
+      <div
+        aria-hidden="true"
+        className="absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-gold-400 via-gold-300 to-transparent"
+      />
+      <div className="container-page relative py-12 sm:py-16 lg:py-20">
         {eyebrow ? (
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold-300">
+          <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-gold-300">
             {eyebrow}
           </p>
         ) : null}
-        <h1 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">
+        <h1 className="mt-3 max-w-4xl text-[1.9rem] font-bold leading-tight tracking-tight sm:text-4xl lg:text-[2.9rem]">
           {title}
         </h1>
         {lead ? (
@@ -49,7 +53,7 @@ export function SectionHeading({
   action?: { href: string; label: string };
 }) {
   return (
-    <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+    <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
       <div>
         {eyebrow ? <p className="eyebrow">{eyebrow}</p> : null}
         <h2 className="section-title">{title}</h2>
@@ -67,7 +71,9 @@ export function SectionHeading({
 
 export function EmptyState({ children }: { children: React.ReactNode }) {
   return (
-    <div className="card mt-6 p-8 text-center text-sm font-semibold text-slate-500">{children}</div>
+    <div className="card mt-8 border-dashed p-10 text-center text-sm font-medium text-slate-500">
+      {children}
+    </div>
   );
 }
 
