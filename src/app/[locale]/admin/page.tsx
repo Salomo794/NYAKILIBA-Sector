@@ -115,7 +115,7 @@ export default async function AdminDashboardPage({
   }));
   const statusTotal = statusCounts.reduce((sum, item) => sum + item.count, 0);
   const statusBar: Record<string, string> = {
-    RECEIVED: "bg-sunshine-400",
+    RECEIVED: "bg-gold-400",
     IN_PROGRESS: "bg-sky-500",
     DONE: "bg-emerald-500",
   };
@@ -142,7 +142,7 @@ export default async function AdminDashboardPage({
           hint: messages["admin.newMessages"],
           href: `/${locale}/admin/messages`,
           icon: "/admin/messages",
-          tone: "bg-pink-100 text-pink-700",
+          tone: "bg-brand-100 text-brand-700",
         }
       : null,
     admin
@@ -152,7 +152,7 @@ export default async function AdminDashboardPage({
           hint: messages["admin.pendingRequests"],
           href: `/${locale}/admin/requests`,
           icon: "/admin/requests",
-          tone: "bg-sunshine-100 text-sunshine-700",
+          tone: "bg-gold-100 text-gold-700",
         }
       : null,
     {
@@ -216,11 +216,11 @@ export default async function AdminDashboardPage({
             <h2 className="text-lg font-bold text-ink">{messages["admin.activity"]}</h2>
             <div className="flex items-center gap-4 text-xs text-slate-600">
               <span className="flex items-center gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-full bg-pink-500" />
+                <span className="h-2.5 w-2.5 rounded-full bg-brand-500" />
                 {messages["admin.activityMessages"]}
               </span>
               <span className="flex items-center gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-full bg-sunshine-400" />
+                <span className="h-2.5 w-2.5 rounded-full bg-gold-400" />
                 {messages["admin.activityRequests"]}
               </span>
             </div>
@@ -244,14 +244,14 @@ export default async function AdminDashboardPage({
                     aria-hidden="true"
                   >
                     <span
-                      className="w-full max-w-[14px] rounded-t bg-pink-500"
+                      className="w-full max-w-[14px] rounded-t bg-brand-500"
                       style={{
                         height: `${(item.messages / activityMax) * 100}%`,
                         minHeight: item.messages ? 4 : 0,
                       }}
                     />
                     <span
-                      className="w-full max-w-[14px] rounded-t bg-sunshine-400"
+                      className="w-full max-w-[14px] rounded-t bg-gold-400"
                       style={{
                         height: `${(item.requests / activityMax) * 100}%`,
                         minHeight: item.requests ? 4 : 0,

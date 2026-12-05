@@ -102,7 +102,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           className="absolute inset-0 bg-gradient-to-b from-ink/60 via-ink/55 to-ink/90"
         />
         <div className="container-page relative pb-32 pt-20 text-center text-white sm:pb-36 sm:pt-28">
-          <p className="mx-auto inline-flex rounded-full border border-sunshine-300/60 bg-ink/40 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-sunshine-300">
+          <p className="mx-auto inline-flex rounded-full border border-gold-300/60 bg-ink/40 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-gold-300">
             {messages["home.heroTagline"]}
           </p>
           <h1 className="mx-auto mt-5 max-w-4xl text-4xl font-black tracking-tight sm:text-5xl lg:text-6xl">
@@ -130,7 +130,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           <dl className="card grid divide-y divide-slate-100 overflow-hidden sm:grid-cols-3 sm:divide-x sm:divide-y-0">
             {stats.map((stat) => (
               <div key={stat.label} className="px-6 py-6 text-center">
-                <dd className="text-3xl font-black tabular-nums text-pink-700 sm:text-4xl">
+                <dd className="text-3xl font-black tabular-nums text-brand-700 sm:text-4xl">
                   {stat.value}
                 </dd>
                 <dt className="mt-1 text-xs font-bold uppercase tracking-wider text-slate-500">
@@ -157,7 +157,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               </Link>
             </div>
           </div>
-          <div className="card border-t-4 border-t-sunshine-400 p-6">
+          <div className="card border-t-4 border-t-gold-400 p-6">
             <h3 className="text-lg font-extrabold text-ink">{messages["footer.contact"]}</h3>
             <dl className="mt-4 space-y-4 text-sm">
               <div>
@@ -180,7 +180,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                   <dd className="mt-0.5">
                     <a
                       href={`tel:${settings.contactPhone.replace(/\s+/g, "")}`}
-                      className="font-semibold text-pink-700 hover:underline"
+                      className="font-semibold text-brand-700 hover:underline"
                     >
                       {settings.contactPhone}
                     </a>
@@ -204,15 +204,15 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               <Link
                 key={link.href}
                 href={`/${locale}${link.href}`}
-                className="card group p-5 transition hover:-translate-y-0.5 hover:border-pink-200"
+                className="card group p-5 transition hover:-translate-y-0.5 hover:border-brand-200"
               >
                 <div className="flex items-center justify-between gap-3">
-                  <h3 className="text-base font-bold text-ink group-hover:text-pink-700">
+                  <h3 className="text-base font-bold text-ink group-hover:text-brand-700">
                     {link.title}
                   </h3>
                   <span
                     aria-hidden="true"
-                    className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-sunshine-100 text-sunshine-700 transition group-hover:bg-pink-600 group-hover:text-white"
+                    className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-gold-100 text-gold-700 transition group-hover:bg-brand-600 group-hover:text-white"
                   >
                     <AdminIcon name={link.icon} />
                   </span>
@@ -304,7 +304,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </div>
       </section>
 
-      <section className="bg-gradient-to-r from-pink-800 to-ink py-14 text-white">
+      <section className="bg-gradient-to-r from-brand-800 to-ink py-14 text-white">
         <div className="container-page flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
           <div>
             <h2 className="text-2xl font-extrabold sm:text-3xl">{messages["contact.title"]}</h2>

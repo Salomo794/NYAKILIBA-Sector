@@ -21,10 +21,10 @@ export function EventList({
           <li
             key={event.id}
             id={`event-${event.slug}`}
-            className="card flex flex-col gap-4 border-l-4 border-l-sunshine-400 p-5 sm:flex-row sm:items-start"
+            className="card flex flex-col gap-4 border-l-4 border-l-gold-400 p-5 sm:flex-row sm:items-start"
           >
             <div className="flex shrink-0 flex-row gap-3 sm:w-44 sm:flex-col sm:border-r sm:border-slate-100 sm:pr-4">
-              <p className="text-sm font-extrabold text-pink-700">
+              <p className="text-sm font-extrabold text-brand-700">
                 {formatDateTime(event.startsAt, locale)}
               </p>
               {event.endsAt ? (

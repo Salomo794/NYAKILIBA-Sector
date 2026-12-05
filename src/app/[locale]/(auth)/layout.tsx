@@ -31,7 +31,7 @@ export default async function AuthLayout({
             priority
           />
           <div className="p-8">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-sunshine-300">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold-300">
               {SITE.name}
             </p>
             <h2 className="mt-3 text-2xl font-black">{messages["site.tagline"]}</h2>

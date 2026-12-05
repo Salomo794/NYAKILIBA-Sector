@@ -73,7 +73,7 @@ export function AdminInlineAction({
   hidden,
   label,
   pendingLabel = "...",
-  className = "rounded px-1 font-semibold text-pink-700 hover:underline disabled:opacity-50",
+  className = "rounded px-1 font-semibold text-brand-700 hover:underline disabled:opacity-50",
 }: {
   action: AdminAction;
   hidden: Record<string, string>;

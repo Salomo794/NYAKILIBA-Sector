@@ -17,7 +17,7 @@
   }
 
   ::selection {
-    @apply bg-sunshine-300 text-ink;
+    @apply bg-gold-300 text-ink;
   }
 
   :focus-visible {
@@ -46,7 +46,7 @@
   }
 
   .btn-primary {
-    @apply btn bg-sunshine-400 text-ink shadow-soft hover:bg-sunshine-300;
+    @apply btn bg-gold-400 text-ink shadow-soft hover:bg-gold-300;
   }
 
   .btn-dark {
@@ -54,7 +54,7 @@
   }
 
   .btn-outline {
-    @apply btn border border-slate-300 bg-white text-ink hover:border-pink-400 hover:text-pink-700;
+    @apply btn border border-slate-300 bg-white text-ink hover:border-brand-400 hover:text-brand-700;
   }
 
   .btn-ghost {
@@ -83,7 +83,7 @@
   }
 
   .eyebrow {
-    @apply text-xs font-bold uppercase tracking-[0.18em] text-pink-700;
+    @apply text-xs font-bold uppercase tracking-[0.18em] text-brand-700;
   }
 
   .section-title {
@@ -92,7 +92,7 @@
 
   .section-title::after {
     content: "";
-    @apply mt-3 block h-1 w-12 rounded-full bg-sunshine-400;
+    @apply mt-3 block h-1 w-12 rounded-full bg-gold-400;
   }
 
   .section-lead {
@@ -104,7 +104,7 @@
   }
 
   .input {
-    @apply block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-ink shadow-sm transition placeholder:text-slate-400 focus:border-pink-500 focus:outline-none focus:ring-2 focus:ring-pink-200;
+    @apply block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-ink shadow-sm transition placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-200;
   }
 
   .input-error {
@@ -136,7 +136,7 @@
   }
 
   .badge-yellow {
-    @apply badge bg-sunshine-100 text-sunshine-800;
+    @apply badge bg-gold-100 text-gold-800;
   }
 
   .badge-slate {
@@ -144,7 +144,7 @@
   }
 
   .badge-pink {
-    @apply badge bg-pink-100 text-pink-800;
+    @apply badge bg-brand-100 text-brand-800;
   }
 
   .badge-blue {
@@ -152,7 +152,7 @@
   }
 
   .link {
-    @apply font-semibold text-pink-700 underline-offset-4 hover:underline;
+    @apply font-semibold text-brand-700 underline-offset-4 hover:underline;
   }
 
   .prose-news p {
@@ -180,11 +180,11 @@
   }
 
   .admin-nav-link {
-    @apply flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold text-slate-700 transition hover:bg-white hover:text-pink-700;
+    @apply flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold text-slate-700 transition hover:bg-white hover:text-brand-700;
   }
 
   .admin-nav-link-active {
-    @apply bg-white text-pink-700 shadow-soft;
+    @apply bg-white text-brand-700 shadow-soft;
   }
 
   /* Consistent professional tables across every admin page */
@@ -201,7 +201,7 @@
   }
 
   .admin-shell tbody tr:hover {
-    @apply bg-pink-50/40;
+    @apply bg-brand-50/40;
   }
 
   .admin-shell tbody tr:nth-child(even) {
@@ -217,7 +217,7 @@
   }
 
   .sr-only-focusable:focus {
-    @apply not-sr-only fixed left-2 top-2 z-[100] rounded-lg bg-sunshine-400 px-4 py-2 font-bold text-ink;
+    @apply not-sr-only fixed left-2 top-2 z-[100] rounded-lg bg-gold-400 px-4 py-2 font-bold text-ink;
   }
 }
 
@@ -283,11 +283,11 @@
   border-color: #353d52;
   color: #eef0f5;
 }
-.admin-dark .hover\:bg-pink-50:hover,
+.admin-dark .hover\:bg-brand-50:hover,
 .admin-dark .hover\:bg-slate-50:hover {
   background-color: rgba(212, 63, 118, 0.14);
 }
-.admin-dark .text-pink-700,
+.admin-dark .text-brand-700,
 .admin-dark .link {
   color: #f08db0;
 }

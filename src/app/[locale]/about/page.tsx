@@ -82,7 +82,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
             <div className="mt-6 grid gap-4 sm:grid-cols-3">
               {stats.map((stat) => (
                 <div key={stat.label} className="card p-5 text-center">
-                  <p className="text-3xl font-black text-pink-700">{stat.value}</p>
+                  <p className="text-3xl font-black text-brand-700">{stat.value}</p>
                   <p className="mt-1 text-xs font-bold uppercase tracking-wide text-slate-500">
                     {stat.label}
                   </p>
@@ -99,7 +99,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
               ))}
             </div>
 
-            <p className="mt-6 rounded-xl border border-sunshine-200 bg-sunshine-50 p-4 text-sm font-semibold text-sunshine-900">
+            <p className="mt-6 rounded-xl border border-gold-200 bg-gold-50 p-4 text-sm font-semibold text-gold-900">
               {messages["about.placeholder"]}
             </p>
           </div>

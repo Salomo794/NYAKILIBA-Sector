@@ -52,14 +52,14 @@ export function NewsCard({
           {publishedOn}: {formatDate(date, locale)}
         </p>
         <h3 className="mt-2 text-lg font-bold leading-snug text-ink">
-          <Link href={`/${locale}/news/${news.slug}`} className="hover:text-pink-700">
+          <Link href={`/${locale}/news/${news.slug}`} className="hover:text-brand-700">
             {title}
           </Link>
         </h3>
         <p className="mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-slate-600">{excerpt}</p>
         <Link
           href={`/${locale}/news/${news.slug}`}
-          className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-pink-700 hover:underline"
+          className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-brand-700 hover:underline"
         >
           {readMore} <span aria-hidden="true">→</span>
         </Link>

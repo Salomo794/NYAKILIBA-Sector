@@ -7,7 +7,7 @@ export default function LocaleNotFound() {
   return (
     <section className="section">
       <div className="container-page max-w-xl text-center">
-        <p className="text-7xl font-black text-pink-200">404</p>
+        <p className="text-7xl font-black text-brand-200">404</p>
         <h1 className="mt-2 text-3xl font-black text-ink">{messages["common.notFound"]}</h1>
         <p className="mt-3 text-sm leading-relaxed text-slate-600">
           {messages["common.notFoundText"]}

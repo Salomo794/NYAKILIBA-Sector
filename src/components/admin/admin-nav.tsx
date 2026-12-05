@@ -37,8 +37,8 @@ export function AdminNav({
             className={cn(
               "flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition",
               active
-                ? "bg-pink-600 text-white shadow-sm"
-                : "text-slate-600 hover:bg-pink-50 hover:text-pink-800",
+                ? "bg-brand-600 text-white shadow-sm"
+                : "text-slate-600 hover:bg-brand-50 hover:text-brand-800",
             )}
           >
             <AdminIcon name={item.href} className="shrink-0" />
@@ -47,7 +47,7 @@ export function AdminNav({
               <span
                 className={cn(
                   "min-w-[1.5rem] rounded-full px-2 py-0.5 text-center text-xs font-bold tabular-nums",
-                  active ? "bg-white text-pink-700" : "bg-pink-600 text-white",
+                  active ? "bg-white text-brand-700" : "bg-brand-600 text-white",
                 )}
               >
                 {badges[item.href]}

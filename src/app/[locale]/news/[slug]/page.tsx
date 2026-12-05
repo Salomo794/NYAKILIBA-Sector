@@ -71,7 +71,7 @@ export default async function NewsDetailPage({
         <div className="container-page relative max-w-4xl">
           <Link
             href={`/${locale}/news`}
-            className="inline-flex items-center gap-1 rounded text-sm font-semibold text-sunshine-300 hover:underline"
+            className="inline-flex items-center gap-1 rounded text-sm font-semibold text-gold-300 hover:underline"
           >
             <span aria-hidden="true">←</span> {messages["news.back"]}
           </Link>
@@ -108,7 +108,7 @@ export default async function NewsDetailPage({
               <Link
                 key={item.id}
                 href={`/${locale}/news/${item.slug}`}
-                className="card block p-4 hover:border-pink-200"
+                className="card block p-4 hover:border-brand-200"
               >
                 <p className="text-xs font-semibold text-slate-500">
                   {formatDate(item.publishedAt ?? item.createdAt, locale)}

@@ -37,12 +37,12 @@ export function SiteFooter({
       <div className="container-page grid gap-10 py-12 md:grid-cols-3">
         <div>
           <div className="flex items-center gap-3">
-            <span className="grid h-11 w-11 place-items-center rounded-xl bg-sunshine-400 text-lg font-black text-ink">
+            <span className="grid h-11 w-11 place-items-center rounded-xl bg-gold-400 text-lg font-black text-ink">
               N
             </span>
             <div>
               <p className="font-extrabold text-white">{messages["site.name"]}</p>
-              <p className="text-xs italic text-sunshine-300">{messages["site.tagline"]}</p>
+              <p className="text-xs italic text-gold-300">{messages["site.tagline"]}</p>
             </div>
           </div>
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-400">
@@ -59,7 +59,7 @@ export function SiteFooter({
               <li key={link.href}>
                 <Link
                   href={`/${locale}${link.href}`}
-                  className="rounded text-slate-300 hover:text-sunshine-300 hover:underline"
+                  className="rounded text-slate-300 hover:text-gold-300 hover:underline"
                 >
                   {link.label}
                 </Link>
@@ -85,7 +85,7 @@ export function SiteFooter({
               </dt>
               <dd>
                 {email ? (
-                  <a href={`mailto:${email}`} className="hover:text-sunshine-300 hover:underline">
+                  <a href={`mailto:${email}`} className="hover:text-gold-300 hover:underline">
                     {email}
                   </a>
                 ) : (
@@ -99,7 +99,7 @@ export function SiteFooter({
               </dt>
               <dd>
                 {phone ? (
-                  <a href={`tel:${phone.replace(/\s+/g, "")}`} className="hover:text-sunshine-300">
+                  <a href={`tel:${phone.replace(/\s+/g, "")}`} className="hover:text-gold-300">
                     {phone}
                   </a>
                 ) : (
@@ -130,7 +130,7 @@ export function SiteFooter({
             ) : null}
             <Link
               href={`/${locale}/login`}
-              className="font-semibold text-slate-300 hover:text-sunshine-300"
+              className="font-semibold text-slate-300 hover:text-gold-300"
             >
               {messages["footer.admin"]}
             </Link>

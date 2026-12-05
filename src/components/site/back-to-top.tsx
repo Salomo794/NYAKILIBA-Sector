@@ -20,7 +20,7 @@ export function BackToTop({ label }: { label: string }) {
       aria-label={label}
       title={label}
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-      className="fixed bottom-5 right-5 z-40 grid h-11 w-11 place-items-center rounded-full bg-ink text-lg text-white shadow-card transition hover:bg-pink-700 print:hidden"
+      className="fixed bottom-5 right-5 z-40 grid h-11 w-11 place-items-center rounded-full bg-ink text-lg text-white shadow-card transition hover:bg-brand-700 print:hidden"
     >
       <span aria-hidden="true">↑</span>
     </button>

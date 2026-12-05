@@ -107,7 +107,7 @@ export default async function ContactsPage({ params }: { params: Promise<{ local
                             <p className="text-sm font-bold text-ink">
                               {localized(number, "label", locale)}
                             </p>
-                            <p className="mt-1 font-mono text-base font-bold text-pink-700">
+                            <p className="mt-1 font-mono text-base font-bold text-brand-700">
                               {number.phone}
                             </p>
                           </div>

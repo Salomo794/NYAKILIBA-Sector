@@ -19,7 +19,7 @@ export function PageHero({
       />
       <div className="container-page relative py-12 sm:py-16">
         {eyebrow ? (
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-sunshine-300">
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold-300">
             {eyebrow}
           </p>
         ) : null}

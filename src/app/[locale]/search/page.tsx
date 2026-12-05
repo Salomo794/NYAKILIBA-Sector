@@ -86,7 +86,7 @@ export default async function SearchPage({
             name="q"
             defaultValue={q}
             placeholder={messages["search.placeholder"]}
-            className="w-full rounded-l-full border border-r-0 border-slate-300 px-4 py-3 text-sm text-ink focus:border-pink-500 focus:outline-none focus:ring-2 focus:ring-pink-200"
+            className="w-full rounded-l-full border border-r-0 border-slate-300 px-4 py-3 text-sm text-ink focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-200"
           />
           <button type="submit" className="btn-primary rounded-l-none px-6 py-3">
             {messages["search.button"]}
@@ -105,7 +105,7 @@ export default async function SearchPage({
                 <ul className="mt-6 space-y-4">
                   {results.map((result) => (
                     <li key={result.id}>
-                      <Link href={result.href} className="card block p-5 hover:border-pink-200">
+                      <Link href={result.href} className="card block p-5 hover:border-brand-200">
                         <span className="badge-slate">{typeLabel(result.type, messages)}</span>
                         <h2 className="mt-2 text-lg font-bold text-ink">{result.title}</h2>
                         <p className="mt-1 line-clamp-2 text-sm leading-relaxed text-slate-600">

@@ -80,7 +80,7 @@ export default async function AdminLeadersPage({
                         className="h-10 w-10 rounded-full object-cover"
                       />
                     ) : (
-                      <span className="grid h-10 w-10 place-items-center rounded-full bg-pink-100 text-xs font-black text-pink-700">
+                      <span className="grid h-10 w-10 place-items-center rounded-full bg-brand-100 text-xs font-black text-brand-700">
                         {item.name.charAt(0)}
                       </span>
                     )}

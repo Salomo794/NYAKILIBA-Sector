@@ -35,7 +35,7 @@ export function ServiceCard({
           <ol className="mt-3 space-y-2">
             {steps.map((step, index) => (
               <li key={`${service.id}-${index}`} className="flex gap-3 text-sm text-slate-700">
-                <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-pink-700 text-xs font-bold text-white">
+                <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-brand-700 text-xs font-bold text-white">
                   {index + 1}
                 </span>
                 <span>{step}</span>

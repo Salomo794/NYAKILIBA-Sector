@@ -100,14 +100,14 @@ export function SiteHeader({
           className="flex shrink-0 items-center gap-2.5 rounded-lg py-1"
           aria-label={labels.siteName}
         >
-          <span className="grid h-10 w-10 place-items-center rounded-xl bg-pink-700 text-lg font-black text-sunshine-300">
+          <span className="grid h-10 w-10 place-items-center rounded-xl bg-brand-700 text-lg font-black text-gold-300">
             N
           </span>
           <span className="leading-tight">
             <span className="block text-sm font-extrabold tracking-wide text-ink sm:text-base">
               {labels.siteName}
             </span>
-            <span className="block text-[11px] font-semibold italic text-pink-700">
+            <span className="block text-[11px] font-semibold italic text-brand-700">
               {labels.tagline}
             </span>
           </span>
@@ -120,8 +120,8 @@ export function SiteHeader({
               href={`/${locale}${link.href}`}
               aria-current={isActive(link.href) ? "page" : undefined}
               className={cn(
-                "rounded-lg px-2.5 py-2 text-[13px] font-semibold text-slate-700 transition hover:bg-slate-100 hover:text-pink-700",
-                isActive(link.href) && "bg-pink-50 text-pink-700",
+                "rounded-lg px-2.5 py-2 text-[13px] font-semibold text-slate-700 transition hover:bg-slate-100 hover:text-brand-700",
+                isActive(link.href) && "bg-brand-50 text-brand-700",
               )}
             >
               {link.label}
@@ -139,11 +139,11 @@ export function SiteHeader({
               type="search"
               name="q"
               placeholder={labels.searchPlaceholder}
-              className="w-36 rounded-l-full border border-r-0 border-slate-300 px-3 py-2 text-xs focus:border-pink-500 focus:outline-none focus:ring-2 focus:ring-pink-200"
+              className="w-36 rounded-l-full border border-r-0 border-slate-300 px-3 py-2 text-xs focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-200"
             />
             <button
               type="submit"
-              className="rounded-r-full border border-sunshine-500 bg-sunshine-400 px-3 py-2 text-xs font-bold text-ink hover:bg-sunshine-300"
+              className="rounded-r-full border border-gold-500 bg-gold-400 px-3 py-2 text-xs font-bold text-ink hover:bg-gold-300"
             >
               {labels.searchLabel}
             </button>
@@ -156,7 +156,7 @@ export function SiteHeader({
             id="locale-switcher"
             value={locale}
             onChange={(event) => changeLocale(event.target.value)}
-            className="rounded-full border border-slate-300 bg-white px-2.5 py-2 text-xs font-bold text-slate-700 focus:border-pink-500 focus:outline-none focus:ring-2 focus:ring-pink-200"
+            className="rounded-full border border-slate-300 bg-white px-2.5 py-2 text-xs font-bold text-slate-700 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-200"
           >
             {locales.map((value) => (
               <option key={value} value={value}>
@@ -207,11 +207,11 @@ export function SiteHeader({
               type="search"
               name="q"
               placeholder={labels.searchPlaceholder}
-              className="w-full rounded-l-full border border-r-0 border-slate-300 px-3 py-2.5 text-sm focus:border-pink-500 focus:outline-none focus:ring-2 focus:ring-pink-200"
+              className="w-full rounded-l-full border border-r-0 border-slate-300 px-3 py-2.5 text-sm focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-200"
             />
             <button
               type="submit"
-              className="rounded-r-full border border-sunshine-500 bg-sunshine-400 px-4 py-2.5 text-sm font-bold text-ink"
+              className="rounded-r-full border border-gold-500 bg-gold-400 px-4 py-2.5 text-sm font-bold text-ink"
             >
               {labels.searchLabel}
             </button>
@@ -225,7 +225,7 @@ export function SiteHeader({
                 aria-current={isActive(link.href) ? "page" : undefined}
                 className={cn(
                   "rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-100",
-                  isActive(link.href) && "bg-pink-50 text-pink-700",
+                  isActive(link.href) && "bg-brand-50 text-brand-700",
                 )}
               >
                 {link.label}

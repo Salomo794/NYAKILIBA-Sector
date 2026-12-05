@@ -73,14 +73,14 @@ export default async function LeadershipPage({ params }: { params: Promise<{ loc
                       ) : (
                         <div
                           aria-hidden="true"
-                          className="grid h-20 w-20 shrink-0 place-items-center rounded-full bg-pink-100 text-xl font-black text-pink-700"
+                          className="grid h-20 w-20 shrink-0 place-items-center rounded-full bg-brand-100 text-xl font-black text-brand-700"
                         >
                           {initials || "N"}
                         </div>
                       )}
                       <div className="min-w-0">
                         <h2 className="text-lg font-bold text-ink">{leader.name}</h2>
-                        <p className="text-sm font-semibold text-pink-700">{role}</p>
+                        <p className="text-sm font-semibold text-brand-700">{role}</p>
                       </div>
                     </div>
                     {bio ? (

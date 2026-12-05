@@ -43,7 +43,7 @@ export default function LocaleError({
   return (
     <section className="section">
       <div className="container-page max-w-xl text-center">
-        <p className="text-7xl font-black text-pink-200">!</p>
+        <p className="text-7xl font-black text-brand-200">!</p>
         <h1 className="mt-2 text-3xl font-black text-ink">{t.title}</h1>
         <p className="mt-3 text-sm leading-relaxed text-slate-600">{t.text}</p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">

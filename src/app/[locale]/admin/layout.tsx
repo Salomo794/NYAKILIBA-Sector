@@ -44,7 +44,7 @@ export default async function AdminLayout({
             <div className="flex items-center gap-3 border-b border-slate-200 px-1 pb-4">
               <span
                 aria-hidden="true"
-                className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-pink-100 text-base font-black text-pink-700"
+                className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-brand-100 text-base font-black text-brand-700"
               >
                 {(user.name.trim()[0] ?? "?").toUpperCase()}
               </span>
