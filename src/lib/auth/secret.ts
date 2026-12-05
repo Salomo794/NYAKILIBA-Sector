@@ -3,6 +3,7 @@ const DEV_SECRET = "nyakiliba-development-secret-do-not-use-in-production-000000
 export const SESSION_COOKIE = "nyakiliba_session";
 export const CSRF_COOKIE = "nyakiliba_csrf";
 export const CSRF_FIELD = "csrf";
+export const CSRF_HEADER = "x-csrf-token";
 
 export function getAuthSecret(): Uint8Array {
   const secret = process.env.AUTH_SECRET;
