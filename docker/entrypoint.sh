@@ -73,28 +73,33 @@ start_embedded_postgres() {
 
 if [ -z "${DATABASE_URL:-}" ]; then
   log "DATABASE_URL is not set; using the PostgreSQL instance bundled in this container."
-  start_embedded_postgres
-  DATABASE_URL="postgresql://nyakiliba:nyakiliba@127.0.0.1:5432/nyakiliba?schema=public&connection_limit=5&connect_timeout=15"
-  export DATABASE_URL
+  if start_embedded_postgres; then
+    DATABASE_URL="postgresql://nyakiliba:nyakiliba@127.0.0.1:5432/nyakiliba?schema=public&connection_limit=5&connect_timeout=15"
+    export DATABASE_URL
+  else
+    log "WARNING: the bundled PostgreSQL instance could not start; the site will serve its static fallback content."
+  fi
 else
   log "Using the configured external DATABASE_URL."
 fi
 
 # --- Schema migrations (retried, non-fatal: public pages degrade gracefully) -
-attempt=1
-while [ "${attempt}" -le 5 ]; do
-  if "${PRISMA}" migrate deploy; then
-    log "Database schema is up to date."
-    break
-  fi
-  if [ "${attempt}" -eq 5 ]; then
-    log "WARNING: prisma migrate deploy failed 5 times. Starting anyway; public pages fall back to static content until the database is reachable."
-    break
-  fi
-  log "prisma migrate deploy failed (attempt ${attempt}); retrying in 5s"
-  attempt=$((attempt + 1))
-  sleep 5
-done
+if [ -n "${DATABASE_URL:-}" ]; then
+  attempt=1
+  while [ "${attempt}" -le 5 ]; do
+    if "${PRISMA}" migrate deploy; then
+      log "Database schema is up to date."
+      break
+    fi
+    if [ "${attempt}" -eq 5 ]; then
+      log "WARNING: prisma migrate deploy failed 5 times. Starting anyway; public pages fall back to static content until the database is reachable."
+      break
+    fi
+    log "prisma migrate deploy failed (attempt ${attempt}); retrying in 5s"
+    attempt=$((attempt + 1))
+    sleep 5
+  done
+fi
 
 # --- First-run content ------------------------------------------------------
 seed_if_needed() {
@@ -125,6 +130,10 @@ seed_if_needed() {
 }
 
 seed_if_needed
+
+if [ -z "${DATABASE_URL:-}" ]; then
+  log "No database available; skipping the first-run content seed."
+fi
 
 log "Starting the web server on 0.0.0.0:${PORT}"
 exec npm start
