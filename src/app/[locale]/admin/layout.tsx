@@ -50,7 +50,7 @@ export default async function AdminLayout({
               </span>
               <div className="min-w-0">
                 <p className="truncate text-sm font-bold text-ink">{user.name}</p>
-                <span className="badge-pink mt-1">{roleMessage}</span>
+                <span className="badge-brand mt-1">{roleMessage}</span>
               </div>
             </div>
             <p className="mt-4 px-3 text-xs font-bold uppercase tracking-[0.18em] text-slate-400">

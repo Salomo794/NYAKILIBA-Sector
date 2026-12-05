@@ -42,7 +42,7 @@ export function NewsCard({
           />
         )}
         {category ? (
-          <span className="badge-pink absolute left-3 top-3 bg-white/95 shadow-soft">
+          <span className="badge-brand absolute left-3 top-3 bg-white/95 shadow-soft">
             {category}
           </span>
         ) : null}

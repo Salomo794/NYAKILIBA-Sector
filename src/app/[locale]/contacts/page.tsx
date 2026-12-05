@@ -34,7 +34,7 @@ export default async function ContactsPage({ params }: { params: Promise<{ local
   const [numbers, settings] = await Promise.all([getContactNumbers(), getSiteSettings()]);
 
   const groups = [
-    { key: "EMERGENCY", title: messages["contacts.emergency"], className: "badge-pink" },
+    { key: "EMERGENCY", title: messages["contacts.emergency"], className: "badge-brand" },
     { key: "OFFICE", title: messages["contacts.office"], className: "badge-blue" },
     { key: "OTHER", title: messages["contacts.other"], className: "badge-slate" },
   ] as const;
