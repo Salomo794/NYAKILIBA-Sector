@@ -59,6 +59,10 @@ const nextConfig: NextConfig = {
   images: {
     remotePatterns,
     formats: ["image/avif", "image/webp"],
+    // The container has no sharp binary, so /_next/image requests stalled and
+    // never completed, which kept the browser "load" event pending forever.
+    // Serving the original files directly avoids that hang entirely.
+    unoptimized: true,
   },
   async headers() {
     return [{ source: "/(.*)", headers: securityHeaders }];
