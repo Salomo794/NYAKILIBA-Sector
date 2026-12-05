@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { isLocale, defaultLocale } from "@/i18n/config";
 import { verifySessionToken } from "@/lib/auth/token";
-import { CSRF_COOKIE, SESSION_COOKIE } from "@/lib/auth/secret";
+import { CSRF_COOKIE, CSRF_HEADER, SESSION_COOKIE } from "@/lib/auth/secret";
 
 function newCsrfToken(): string {
   const bytes = new Uint8Array(32);
@@ -38,9 +38,14 @@ export async function middleware(request: NextRequest) {
   const existingCsrf = request.cookies.get(CSRF_COOKIE)?.value;
   const csrfToken = existingCsrf ?? newCsrfToken();
 
-  const samePathRedirect = () => {
-    const url = request.nextUrl.clone();
-    return setCsrfCookie(NextResponse.redirect(url), csrfToken);
+  // Hand the token to this render through a request header. Redirecting to the
+  // same path to plant the cookie loops forever for clients that do not keep
+  // cookies (crawlers, link previews, uptime monitors) and delays every visit.
+  const continueWithCsrf = () => {
+    const headers = new Headers(request.headers);
+    headers.set(CSRF_HEADER, csrfToken);
+    const response = NextResponse.next({ request: { headers } });
+    return existingCsrf ? response : setCsrfCookie(response, csrfToken);
   };
 
   const segments = pathname.split("/").filter(Boolean);
@@ -74,10 +79,10 @@ export async function middleware(request: NextRequest) {
   }
 
   if (!existingCsrf) {
-    return samePathRedirect();
+    return continueWithCsrf();
   }
 
-  return NextResponse.next();
+  return continueWithCsrf();
 }
 
 export const config = {
