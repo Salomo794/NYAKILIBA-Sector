@@ -278,10 +278,12 @@ export const searchSchema = z.object({
 });
 
 export function fieldErrors(error: z.ZodError): Record<string, string[]> {
-  const flattened = error.flatten().fieldErrors;
   const result: Record<string, string[]> = {};
-  for (const [key, value] of Object.entries(flattened)) {
-    if (value && value.length > 0) result[key] = value;
+  for (const issue of error.issues) {
+    const key = issue.path.length > 0 ? String(issue.path[0]) : "_form";
+    const messages = result[key];
+    if (messages) messages.push(issue.message);
+    else result[key] = [issue.message];
   }
   return result;
 }
