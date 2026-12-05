@@ -88,7 +88,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
   return (
     <>
-      <section className="relative isolate flex min-h-[80vh] items-center overflow-hidden bg-ink">
+      <section className="relative isolate overflow-hidden bg-ink">
         <Image
           src={SITE.officePhoto}
           alt={messages["site.officeAlt"]}
@@ -99,41 +99,47 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-b from-ink/60 via-ink/55 to-ink/90"
+          className="absolute inset-0 bg-gradient-to-r from-ink via-ink/92 to-ink/35"
         />
-        <div className="container-page relative pb-32 pt-20 text-center text-white sm:pb-36 sm:pt-28">
-          <p className="mx-auto inline-flex rounded-full border border-gold-300/60 bg-ink/40 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-gold-300">
-            {messages["home.heroTagline"]}
-          </p>
-          <h1 className="mx-auto mt-5 max-w-4xl text-4xl font-black tracking-tight sm:text-5xl lg:text-6xl">
-            {messages["home.heroTitle"]}
-          </h1>
-          <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-slate-200 sm:text-lg">
-            {messages["home.heroText"]}
-          </p>
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Link href={`/${locale}/services`} className="btn-primary px-6 py-3 text-sm">
-              {messages["home.ctaServices"]}
-            </Link>
-            <Link
-              href={`/${locale}/contact`}
-              className="btn border border-white/40 bg-white/10 px-6 py-3 text-sm text-white hover:bg-white/20"
-            >
-              {messages["home.ctaContact"]}
-            </Link>
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-t from-ink/95 via-transparent to-ink/25"
+        />
+        <div className="container-page relative py-20 sm:py-28 lg:py-32">
+          <div className="max-w-3xl border-l-2 border-gold-400 pl-6 text-white sm:pl-8">
+            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-gold-300">
+              {messages["home.heroTagline"]}
+            </p>
+            <h1 className="mt-4 text-[2.1rem] font-bold leading-[1.08] tracking-tight sm:text-5xl lg:text-[3.4rem]">
+              {messages["home.heroTitle"]}
+            </h1>
+            <p className="mt-6 max-w-xl text-[15px] leading-relaxed text-slate-200 sm:text-lg">
+              {messages["home.heroText"]}
+            </p>
+            <div className="mt-9 flex flex-wrap gap-3">
+              <Link href={`/${locale}/services`} className="btn-gold px-6 py-3 text-sm">
+                {messages["home.ctaServices"]}
+              </Link>
+              <Link
+                href={`/${locale}/contact`}
+                className="btn border border-white/30 bg-white/5 px-6 py-3 text-sm text-white hover:border-white/60 hover:bg-white/15"
+              >
+                {messages["home.ctaContact"]}
+              </Link>
+            </div>
           </div>
         </div>
       </section>
 
-      <section aria-label={messages["about.title"]} className="relative z-10 -mt-16 sm:-mt-20">
+      <section aria-label={messages["about.title"]} className="relative z-10 -mt-14 sm:-mt-16">
         <div className="container-page">
-          <dl className="card grid divide-y divide-slate-100 overflow-hidden sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+          <dl className="card grid divide-y divide-slate-200 overflow-hidden sm:grid-cols-3 sm:divide-x sm:divide-y-0">
             {stats.map((stat) => (
-              <div key={stat.label} className="px-6 py-6 text-center">
-                <dd className="text-3xl font-black tabular-nums text-brand-700 sm:text-4xl">
+              <div key={stat.label} className="px-6 py-7 text-center">
+                <dd className="text-[2rem] font-bold leading-none tabular-nums text-brand-800 sm:text-[2.25rem]">
                   {stat.value}
                 </dd>
-                <dt className="mt-1 text-xs font-bold uppercase tracking-wider text-slate-500">
+                <dt className="mt-2.5 text-[11px] font-bold uppercase tracking-[0.14em] text-slate-500">
                   {stat.label}
                 </dt>
               </div>
@@ -143,12 +149,12 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       </section>
 
       <section className="section">
-        <div className="container-page grid items-center gap-10 lg:grid-cols-[1.2fr_1fr]">
+        <div className="container-page grid items-start gap-10 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
           <div>
             <p className="eyebrow">{messages["about.title"]}</p>
             <h2 className="section-title">{messages["home.welcomeTitle"]}</h2>
             <p className="section-lead">{messages["home.welcomeText"]}</p>
-            <div className="mt-6 flex flex-wrap gap-3">
+            <div className="mt-8 flex flex-wrap gap-3">
               <Link href={`/${locale}/about`} className="btn-primary">
                 {messages["home.learnMore"]}
               </Link>
@@ -157,30 +163,34 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               </Link>
             </div>
           </div>
-          <div className="card border-t-4 border-t-gold-400 p-6">
-            <h3 className="text-lg font-extrabold text-ink">{messages["footer.contact"]}</h3>
-            <dl className="mt-4 space-y-4 text-sm">
+          <div className="card overflow-hidden">
+            <div className="border-b border-slate-200 bg-slate-50 px-6 py-4">
+              <h3 className="text-[11px] font-bold uppercase tracking-[0.16em] text-brand-700">
+                {messages["footer.contact"]}
+              </h3>
+            </div>
+            <dl className="space-y-5 px-6 py-6 text-sm">
               <div>
-                <dt className="text-xs font-bold uppercase tracking-wide text-slate-500">
+                <dt className="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-500">
                   {messages["contact.address"]}
                 </dt>
-                <dd className="mt-0.5 text-slate-700">{settings.address[locale]}</dd>
+                <dd className="mt-1 leading-relaxed text-slate-700">{settings.address[locale]}</dd>
               </div>
               <div>
-                <dt className="text-xs font-bold uppercase tracking-wide text-slate-500">
+                <dt className="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-500">
                   {messages["footer.hours"]}
                 </dt>
-                <dd className="mt-0.5 text-slate-700">{settings.hours[locale]}</dd>
+                <dd className="mt-1 leading-relaxed text-slate-700">{settings.hours[locale]}</dd>
               </div>
               {settings.contactPhone ? (
                 <div>
-                  <dt className="text-xs font-bold uppercase tracking-wide text-slate-500">
+                  <dt className="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-500">
                     {messages["contact.call"]}
                   </dt>
-                  <dd className="mt-0.5">
+                  <dd className="mt-1">
                     <a
                       href={`tel:${settings.contactPhone.replace(/\s+/g, "")}`}
-                      className="font-semibold text-brand-700 hover:underline"
+                      className="font-semibold text-brand-700 hover:underline hover:underline-offset-4"
                     >
                       {settings.contactPhone}
                     </a>
@@ -199,27 +209,27 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             title={messages["home.quickLinks"]}
             lead={messages["home.quickLinksIntro"]}
           />
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {quickLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={`/${locale}${link.href}`}
-                className="card group p-5 transition hover:-translate-y-0.5 hover:border-brand-200"
-              >
-                <div className="flex items-center justify-between gap-3">
-                  <h3 className="text-base font-bold text-ink group-hover:text-brand-700">
-                    {link.title}
-                  </h3>
-                  <span
-                    aria-hidden="true"
-                    className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-gold-100 text-gold-700 transition group-hover:bg-brand-600 group-hover:text-white"
-                  >
-                    <AdminIcon name={link.icon} />
-                  </span>
-                </div>
+              <Link key={link.href} href={`/${locale}${link.href}`} className="card group p-6">
+                <span
+                  aria-hidden="true"
+                  className="grid h-11 w-11 place-items-center rounded-lg bg-brand-50 text-brand-700 ring-1 ring-inset ring-brand-100 transition group-hover:bg-brand-700 group-hover:text-white group-hover:ring-brand-700"
+                >
+                  <AdminIcon name={link.icon} />
+                </span>
+                <h3 className="mt-5 text-base font-bold text-ink transition group-hover:text-brand-800">
+                  {link.title}
+                </h3>
                 <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-slate-600">
                   {truncate(link.text, 130)}
                 </p>
+                <span
+                  aria-hidden="true"
+                  className="mt-5 inline-flex items-center text-[13px] font-semibold text-brand-700 transition group-hover:translate-x-0.5"
+                >
+                  →
+                </span>
               </Link>
             ))}
           </div>
@@ -234,7 +244,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             action={{ href: `/${locale}/news`, label: messages["home.viewAll"] }}
           />
           {news.length > 0 ? (
-            <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {news.map((item) => (
                 <NewsCard
                   key={item.id}
@@ -283,7 +293,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             action={{ href: `/${locale}/services`, label: messages["home.viewAll"] }}
           />
           {services.length > 0 ? (
-            <div className="mt-8 grid gap-5 lg:grid-cols-3">
+            <div className="mt-10 grid gap-6 lg:grid-cols-3">
               {services.slice(0, 3).map((service) => (
                 <ServiceCard
                   key={service.id}
@@ -304,16 +314,22 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </div>
       </section>
 
-      <section className="bg-gradient-to-r from-brand-800 to-ink py-14 text-white">
+      <section className="relative overflow-hidden bg-gradient-to-r from-brand-900 via-brand-800 to-brand-700 py-14 text-white sm:py-16">
+        <div
+          aria-hidden="true"
+          className="absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-gold-400 to-transparent"
+        />
         <div className="container-page flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
           <div>
-            <h2 className="text-2xl font-extrabold sm:text-3xl">{messages["contact.title"]}</h2>
-            <p className="mt-2 max-w-xl text-sm text-slate-200 sm:text-base">
+            <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
+              {messages["contact.title"]}
+            </h2>
+            <p className="mt-3 max-w-xl text-sm leading-relaxed text-slate-300 sm:text-base">
               {messages["contact.intro"]}
             </p>
           </div>
-          <Link href={`/${locale}/contact`} className="btn-primary px-6 py-3">
-            {messages["home.ctaContact"]}
+          <Link href={`/${locale}/contact`} className="btn-gold shrink-0 px-6 py-3">
+            {messages["contact.title"]}
           </Link>
         </div>
       </section>

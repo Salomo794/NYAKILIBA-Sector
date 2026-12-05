@@ -137,7 +137,7 @@ export function SiteFooter({
               href={`/${locale}/track-request`}
               className="inline-flex items-center gap-1.5 font-semibold text-gold-300 transition hover:text-gold-200"
             >
-              {messages["nav.trackRequest"]}
+              {messages["account.trackTitle"]}
               <span aria-hidden="true">→</span>
             </Link>
           </div>
