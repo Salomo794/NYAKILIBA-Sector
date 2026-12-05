@@ -12,7 +12,12 @@ ENV NEXT_TELEMETRY_DISABLED=1
 RUN npx prisma generate && npm run build
 ENV PORT=3000 STORAGE_DRIVER=local
 EXPOSE 3000
-RUN mkdir -p /app/.pgdata /app/public/uploads /home/appjet && chown -R 10001:10001 /app /home/appjet
+# PostgreSQL's initdb and pg_ctl resolve the effective UID, so the runtime user
+# needs a real passwd entry rather than a bare numeric UID.
+RUN addgroup -g 10001 -S appjet \
+ && adduser -u 10001 -S -D -G appjet -h /home/appjet -s /bin/sh appjet \
+ && mkdir -p /app/.pgdata /app/public/uploads /home/appjet \
+ && chown -R 10001:10001 /app /home/appjet
 ENV HOME=/home/appjet
 USER 10001:10001
 # next start binds 0.0.0.0 and honours $PORT.
