@@ -31,6 +31,23 @@ export type HeaderLabels = {
   signOut: string;
 };
 
+function SearchIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      className={className}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+    >
+      <circle cx="11" cy="11" r="7" />
+      <path d="M20 20l-3.6-3.6" />
+    </svg>
+  );
+}
+
 export function SiteHeader({
   locale,
   labels,
@@ -93,109 +110,131 @@ export function SiteHeader({
   }
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 shadow-sm backdrop-blur">
-      <div className="container-page flex min-h-16 items-center justify-between gap-3">
-        <Link
-          href={`/${locale}`}
-          className="flex shrink-0 items-center gap-2.5 rounded-lg py-1"
-          aria-label={labels.siteName}
-        >
-          <span className="grid h-10 w-10 place-items-center rounded-xl bg-brand-700 text-lg font-black text-gold-300">
-            N
-          </span>
-          <span className="leading-tight">
-            <span className="block text-sm font-extrabold tracking-wide text-ink sm:text-base">
-              {labels.siteName}
-            </span>
-            <span className="block text-[11px] font-semibold italic text-brand-700">
-              {labels.tagline}
-            </span>
-          </span>
-        </Link>
+    <header className="sticky top-0 z-40">
+      {/* Utility strip: site identity and utility tools, in the manner of official portals */}
+      <div className="hidden bg-ink xl:block">
+        <div className="container-page flex h-9 items-center justify-between gap-6">
+          <p className="truncate text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-400">
+            {labels.tagline}
+          </p>
+          <div className="flex items-center gap-4">
+            <form action={`/${locale}/search`} role="search" className="flex items-center gap-1.5">
+              <label htmlFor="site-search" className="sr-only">
+                {labels.searchLabel}
+              </label>
+              <div className="flex items-center gap-1.5 rounded-md border border-white/15 bg-white/5 px-2 py-1 transition focus-within:border-gold-400/70">
+                <SearchIcon className="h-3.5 w-3.5 text-slate-400" />
+                <input
+                  id="site-search"
+                  type="search"
+                  name="q"
+                  placeholder={labels.searchPlaceholder}
+                  className="w-32 bg-transparent text-[11px] text-white placeholder:text-slate-400 focus:outline-none"
+                />
+              </div>
+              <button
+                type="submit"
+                className="rounded-md px-1.5 py-1 text-[10px] font-bold uppercase tracking-wide text-gold-300 transition hover:text-gold-200"
+              >
+                {labels.searchLabel}
+              </button>
+            </form>
 
-        <nav className="hidden items-center gap-1 xl:flex" aria-label={labels.menu}>
-          {links.map((link) => (
-            <Link
-              key={link.href}
-              href={`/${locale}${link.href}`}
-              aria-current={isActive(link.href) ? "page" : undefined}
-              className={cn(
-                "rounded-lg px-2.5 py-2 text-[13px] font-semibold text-slate-700 transition hover:bg-slate-100 hover:text-brand-700",
-                isActive(link.href) && "bg-brand-50 text-brand-700",
-              )}
-            >
-              {link.label}
-            </Link>
-          ))}
-        </nav>
+            <span aria-hidden="true" className="h-4 w-px bg-white/15" />
 
-        <div className="hidden items-center gap-2 xl:flex">
-          <form action={`/${locale}/search`} role="search" className="flex items-center">
-            <label htmlFor="site-search" className="sr-only">
-              {labels.searchLabel}
+            <label htmlFor="locale-switcher" className="sr-only">
+              {labels.language}
             </label>
-            <input
-              id="site-search"
-              type="search"
-              name="q"
-              placeholder={labels.searchPlaceholder}
-              className="w-36 rounded-l-full border border-r-0 border-slate-300 px-3 py-2 text-xs focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-200"
-            />
-            <button
-              type="submit"
-              className="rounded-r-full border border-gold-500 bg-gold-400 px-3 py-2 text-xs font-bold text-ink hover:bg-gold-300"
+            <select
+              id="locale-switcher"
+              value={locale}
+              onChange={(event) => changeLocale(event.target.value)}
+              className="rounded-md border border-white/15 bg-ink px-1.5 py-1 text-[10px] font-bold uppercase tracking-wide text-slate-200 transition hover:border-white/30 focus:border-gold-400 focus:outline-none"
             >
-              {labels.searchLabel}
-            </button>
-          </form>
-
-          <label htmlFor="locale-switcher" className="sr-only">
-            {labels.language}
-          </label>
-          <select
-            id="locale-switcher"
-            value={locale}
-            onChange={(event) => changeLocale(event.target.value)}
-            className="rounded-full border border-slate-300 bg-white px-2.5 py-2 text-xs font-bold text-slate-700 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-200"
-          >
-            {locales.map((value) => (
-              <option key={value} value={value}>
-                {localeShortNames[value]}
-              </option>
-            ))}
-          </select>
-
-          <Link href={accountHref} className="btn-dark px-4 py-2 text-xs">
-            {accountLabel}
-          </Link>
+              {locales.map((value) => (
+                <option key={value} value={value}>
+                  {localeShortNames[value]}
+                </option>
+              ))}
+            </select>
+          </div>
         </div>
+      </div>
 
-        <button
-          type="button"
-          className="grid h-10 w-10 place-items-center rounded-xl border border-slate-300 text-ink xl:hidden"
-          aria-expanded={open}
-          aria-controls="mobile-nav"
-          aria-label={open ? labels.closeMenu : labels.openMenu}
-          onClick={() => setOpen((value) => !value)}
-        >
-          <span className="sr-only">{open ? labels.closeMenu : labels.openMenu}</span>
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 24 24"
-            className="h-6 w-6"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
+      {/* Main bar */}
+      <div className="border-b border-slate-200 bg-white/95 shadow-soft backdrop-blur">
+        <div className="container-page flex min-h-[4.5rem] items-center justify-between gap-4">
+          <Link
+            href={`/${locale}`}
+            className="flex shrink-0 items-center gap-3 rounded-lg py-1"
+            aria-label={labels.siteName}
           >
-            {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
-          </svg>
-        </button>
+            <span className="grid h-11 w-11 place-items-center rounded-lg bg-brand-800 text-lg font-bold text-gold-300 ring-1 ring-inset ring-white/10">
+              N
+            </span>
+            <span className="leading-tight">
+              <span className="block text-[15px] font-bold tracking-tight text-ink sm:text-base">
+                {labels.siteName}
+              </span>
+              <span className="mt-0.5 block text-[10px] font-semibold uppercase tracking-[0.16em] text-brand-600">
+                {labels.tagline}
+              </span>
+            </span>
+          </Link>
+
+          <nav className="hidden items-stretch gap-0.5 xl:flex" aria-label={labels.menu}>
+            {links.map((link) => (
+              <Link
+                key={link.href}
+                href={`/${locale}${link.href}`}
+                aria-current={isActive(link.href) ? "page" : undefined}
+                className={cn(
+                  "relative flex items-center rounded-md px-3 py-2 text-[13px] font-semibold text-slate-600 transition hover:bg-slate-50 hover:text-brand-800",
+                  "after:absolute after:inset-x-3 after:bottom-0 after:h-[2.5px] after:rounded-full after:bg-transparent",
+                  isActive(link.href) && "text-brand-800 after:bg-gold-400",
+                )}
+              >
+                {link.label}
+              </Link>
+            ))}
+          </nav>
+
+          <div className="hidden items-center gap-2 xl:flex">
+            <Link href={accountHref} className="btn-primary px-4 py-2 text-xs">
+              {accountLabel}
+            </Link>
+          </div>
+
+          <button
+            type="button"
+            className="grid h-10 w-10 place-items-center rounded-lg border border-slate-300 text-ink transition hover:border-slate-400 xl:hidden"
+            aria-expanded={open}
+            aria-controls="mobile-nav"
+            aria-label={open ? labels.closeMenu : labels.openMenu}
+            onClick={() => setOpen((value) => !value)}
+          >
+            <span className="sr-only">{open ? labels.closeMenu : labels.openMenu}</span>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              className="h-5 w-5"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+            >
+              {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
+            </svg>
+          </button>
+        </div>
       </div>
 
       <div
         id="mobile-nav"
-        className={cn("border-t border-slate-200 bg-white xl:hidden", open ? "block" : "hidden")}
+        className={cn(
+          "border-b border-slate-200 bg-white shadow-soft xl:hidden",
+          open ? "block" : "hidden",
+        )}
       >
         <div className="container-page space-y-4 py-4">
           <form action={`/${locale}/search`} role="search" className="flex">
@@ -207,25 +246,25 @@ export function SiteHeader({
               type="search"
               name="q"
               placeholder={labels.searchPlaceholder}
-              className="w-full rounded-l-full border border-r-0 border-slate-300 px-3 py-2.5 text-sm focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-200"
+              className="w-full rounded-l-lg border border-r-0 border-slate-300 px-3 py-2.5 text-sm focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100"
             />
             <button
               type="submit"
-              className="rounded-r-full border border-gold-500 bg-gold-400 px-4 py-2.5 text-sm font-bold text-ink"
+              className="rounded-r-lg border border-gold-500 bg-gold-400 px-4 py-2.5 text-sm font-semibold text-ink"
             >
               {labels.searchLabel}
             </button>
           </form>
 
-          <nav className="grid gap-1" aria-label={labels.menu}>
+          <nav className="grid gap-0.5" aria-label={labels.menu}>
             {links.map((link) => (
               <Link
                 key={link.href}
                 href={`/${locale}${link.href}`}
                 aria-current={isActive(link.href) ? "page" : undefined}
                 className={cn(
-                  "rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-100",
-                  isActive(link.href) && "bg-brand-50 text-brand-700",
+                  "rounded-lg border-l-2 border-transparent px-3 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50",
+                  isActive(link.href) && "border-l-gold-400 bg-slate-50 text-brand-800",
                 )}
               >
                 {link.label}
@@ -233,13 +272,13 @@ export function SiteHeader({
             ))}
             <Link
               href={`/${locale}/contacts`}
-              className="rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-100"
+              className="rounded-lg border-l-2 border-transparent px-3 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50"
             >
               {labels.contacts}
             </Link>
           </nav>
 
-          <div className="flex flex-wrap items-center gap-2 border-t border-slate-100 pt-4">
+          <div className="flex flex-wrap items-center gap-2 border-t border-slate-200 pt-4">
             <label htmlFor="mobile-locale" className="sr-only">
               {labels.language}
             </label>
@@ -247,7 +286,7 @@ export function SiteHeader({
               id="mobile-locale"
               value={locale}
               onChange={(event) => changeLocale(event.target.value)}
-              className="rounded-full border border-slate-300 bg-white px-3 py-2 text-sm font-bold text-slate-700"
+              className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-700"
             >
               {locales.map((value) => (
                 <option key={value} value={value}>
@@ -255,7 +294,7 @@ export function SiteHeader({
                 </option>
               ))}
             </select>
-            <Link href={accountHref} className="btn-dark px-4 py-2 text-sm">
+            <Link href={accountHref} className="btn-primary px-4 py-2 text-sm">
               {accountLabel}
             </Link>
             {user ? (

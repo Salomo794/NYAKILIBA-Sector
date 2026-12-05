@@ -33,33 +33,36 @@ export function SiteFooter({
   ];
 
   return (
-    <footer className="mt-10 bg-ink text-slate-300">
-      <div className="container-page grid gap-10 py-12 md:grid-cols-3">
-        <div>
+    <footer className="mt-16 bg-ink text-slate-300">
+      <div className="h-1 bg-gradient-to-r from-gold-400 via-gold-300 to-brand-500" />
+      <div className="container-page grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="lg:col-span-1">
           <div className="flex items-center gap-3">
-            <span className="grid h-11 w-11 place-items-center rounded-xl bg-gold-400 text-lg font-black text-ink">
+            <span className="grid h-11 w-11 place-items-center rounded-lg bg-white/5 text-lg font-bold text-gold-300 ring-1 ring-inset ring-white/10">
               N
             </span>
             <div>
-              <p className="font-extrabold text-white">{messages["site.name"]}</p>
-              <p className="text-xs italic text-gold-300">{messages["site.tagline"]}</p>
+              <p className="text-sm font-bold leading-tight text-white">{messages["site.name"]}</p>
+              <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-gold-300">
+                {messages["site.tagline"]}
+              </p>
             </div>
           </div>
-          <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-400">
+          <p className="mt-5 max-w-sm text-sm leading-relaxed text-slate-400">
             {messages["home.welcomeText"]}
           </p>
         </div>
 
         <div>
-          <h2 className="text-sm font-bold uppercase tracking-wider text-white">
+          <h2 className="text-[11px] font-bold uppercase tracking-[0.16em] text-white">
             {messages["footer.quickLinks"]}
           </h2>
-          <ul className="mt-4 grid grid-cols-2 gap-2 text-sm">
+          <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2.5 text-sm sm:grid-cols-1 lg:grid-cols-2">
             {quickLinks.map((link) => (
               <li key={link.href}>
                 <Link
                   href={`/${locale}${link.href}`}
-                  className="rounded text-slate-300 hover:text-gold-300 hover:underline"
+                  className="rounded text-slate-400 transition hover:text-white hover:underline hover:underline-offset-4"
                 >
                   {link.label}
                 </Link>
@@ -69,23 +72,26 @@ export function SiteFooter({
         </div>
 
         <div>
-          <h2 className="text-sm font-bold uppercase tracking-wider text-white">
+          <h2 className="text-[11px] font-bold uppercase tracking-[0.16em] text-white">
             {messages["footer.contact"]}
           </h2>
-          <dl className="mt-4 space-y-3 text-sm">
+          <dl className="mt-4 space-y-4 text-sm">
             <div>
-              <dt className="text-xs uppercase tracking-wide text-slate-500">
+              <dt className="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-500">
                 {messages["contact.address"]}
               </dt>
-              <dd className="text-slate-300">{address}</dd>
+              <dd className="mt-1 leading-relaxed text-slate-300">{address}</dd>
             </div>
             <div>
-              <dt className="text-xs uppercase tracking-wide text-slate-500">
+              <dt className="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-500">
                 {messages["contact.officeEmail"]}
               </dt>
-              <dd>
+              <dd className="mt-1">
                 {email ? (
-                  <a href={`mailto:${email}`} className="hover:text-gold-300 hover:underline">
+                  <a
+                    href={`mailto:${email}`}
+                    className="text-slate-300 transition hover:text-white hover:underline hover:underline-offset-4"
+                  >
                     {email}
                   </a>
                 ) : (
@@ -94,12 +100,15 @@ export function SiteFooter({
               </dd>
             </div>
             <div>
-              <dt className="text-xs uppercase tracking-wide text-slate-500">
+              <dt className="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-500">
                 {messages["contact.call"]}
               </dt>
-              <dd>
+              <dd className="mt-1">
                 {phone ? (
-                  <a href={`tel:${phone.replace(/\s+/g, "")}`} className="hover:text-gold-300">
+                  <a
+                    href={`tel:${phone.replace(/\s+/g, "")}`}
+                    className="text-slate-300 transition hover:text-white"
+                  >
                     {phone}
                   </a>
                 ) : (
@@ -107,30 +116,48 @@ export function SiteFooter({
                 )}
               </dd>
             </div>
-            <div>
-              <dt className="text-xs uppercase tracking-wide text-slate-500">
-                {messages["footer.hours"]}
-              </dt>
-              <dd className="text-slate-300">{hours}</dd>
-            </div>
           </dl>
+        </div>
+
+        <div>
+          <h2 className="text-[11px] font-bold uppercase tracking-[0.16em] text-white">
+            {messages["footer.hours"]}
+          </h2>
+          <p className="mt-4 text-sm leading-relaxed text-slate-300">{hours}</p>
+          <div className="mt-6 space-y-2 text-sm">
+            <Link
+              href={`/${locale}/contact`}
+              className="inline-flex items-center gap-1.5 font-semibold text-gold-300 transition hover:text-gold-200"
+            >
+              {messages["nav.contact"]}
+              <span aria-hidden="true">→</span>
+            </Link>
+            <br />
+            <Link
+              href={`/${locale}/track-request`}
+              className="inline-flex items-center gap-1.5 font-semibold text-gold-300 transition hover:text-gold-200"
+            >
+              {messages["nav.trackRequest"]}
+              <span aria-hidden="true">→</span>
+            </Link>
+          </div>
         </div>
       </div>
 
       <div className="border-t border-white/10">
-        <div className="container-page flex flex-col gap-3 py-5 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between">
+        <div className="container-page flex flex-col gap-3 py-5 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {year} {messages["site.name"]}. {messages["footer.rights"]}
           </p>
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             {lastUpdated ? (
-              <span>
+              <span className="tabular-nums">
                 {messages["footer.updated"]}: {lastUpdated}
               </span>
             ) : null}
             <Link
               href={`/${locale}/login`}
-              className="font-semibold text-slate-300 hover:text-gold-300"
+              className="font-semibold text-slate-400 transition hover:text-white"
             >
               {messages["footer.admin"]}
             </Link>
