@@ -23,8 +23,17 @@ if [ -z "${AUTH_SECRET:-}" ]; then
 fi
 
 # --- Public site URL --------------------------------------------------------
-if [ -z "${NEXT_PUBLIC_SITE_URL:-}" ]; then
-  export NEXT_PUBLIC_SITE_URL="http://127.0.0.1:${PORT}"
+# Deliberately left unset when the host does not provide it: src/lib/base-url.ts
+# then derives the public origin from the request (x-forwarded-host), so
+# canonical links, Open Graph URLs, the sitemap and emailed links always follow
+# whatever domain actually serves the site. Set NEXT_PUBLIC_SITE_URL in Settings
+# to pin a single origin, e.g. https://nyakiliba.com with a custom domain.
+if [ -n "${NEXT_PUBLIC_SITE_URL:-}" ]; then
+  NEXT_PUBLIC_SITE_URL="${NEXT_PUBLIC_SITE_URL%/}"
+  export NEXT_PUBLIC_SITE_URL
+  log "Public site URL pinned to ${NEXT_PUBLIC_SITE_URL}"
+else
+  log "NEXT_PUBLIC_SITE_URL not set; canonical URLs follow the request host"
 fi
 
 # --- Local upload storage ---------------------------------------------------

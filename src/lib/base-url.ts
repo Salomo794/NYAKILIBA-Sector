@@ -26,3 +26,14 @@ export async function getBaseUrl(): Promise<string> {
 
   return "http://localhost:3000";
 }
+
+/**
+ * Absolute URL for a path on the origin that is serving the current request.
+ *
+ * Use this instead of a hardcoded host so links inside emails and other
+ * outbound messages point at the same public domain as the site.
+ */
+export async function getAbsoluteUrl(path: string): Promise<string> {
+  const base = await getBaseUrl();
+  return `${base}${path.startsWith("/") ? path : `/${path}`}`;
+}

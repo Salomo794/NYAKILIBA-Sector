@@ -1,5 +1,5 @@
 import nodemailer from "nodemailer";
-import { absoluteUrl } from "@/lib/utils";
+import { getAbsoluteUrl } from "@/lib/base-url";
 
 type MailOptions = {
   to: string;
@@ -41,7 +41,7 @@ export async function sendMail(options: MailOptions): Promise<void> {
 }
 
 export async function sendPasswordResetEmail(email: string, token: string): Promise<void> {
-  const link = absoluteUrl(`/rw/reset-password?token=${encodeURIComponent(token)}`);
+  const link = await getAbsoluteUrl(`/rw/reset-password?token=${encodeURIComponent(token)}`);
   await sendMail({
     to: email,
     subject: "Nyakiliba Sector - Reset your password",
