@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { Locale } from "@/i18n/config";
 import { getMessages } from "@/i18n/dictionaries";
 import { SITE } from "@/lib/site";
+import { getBaseUrl } from "@/lib/base-url";
 
 const ogLocale: Record<Locale, string> = {
   rw: "rw_RW",
@@ -9,19 +10,19 @@ const ogLocale: Record<Locale, string> = {
   fr: "fr_FR",
 };
 
-export function buildMetadata(options: {
+export async function buildMetadata(options: {
   locale: Locale;
   title?: string;
   description?: string;
   path?: string;
   noIndex?: boolean;
-}): Metadata {
+}): Promise<Metadata> {
   const { locale, title, description, path = "", noIndex = false } = options;
   const messages = getMessages(locale);
   const siteName = messages["site.name"];
   const siteDescription = description ?? messages["home.welcomeText"];
   const fullTitle = title ? `${title} | ${siteName}` : `${siteName} | ${messages["site.tagline"]}`;
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+  const baseUrl = await getBaseUrl();
   const canonicalPath = `/${locale}${path}`;
 
   return {

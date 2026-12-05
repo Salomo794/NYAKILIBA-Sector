@@ -5,6 +5,7 @@ import { getMessages } from "@/i18n/dictionaries";
 import { getCurrentUser } from "@/lib/auth/session";
 import { getSiteSettings } from "@/lib/settings";
 import { buildMetadata } from "@/lib/seo";
+import { getBaseUrl } from "@/lib/base-url";
 import { SiteHeader } from "@/components/site/header";
 import { SiteFooter } from "@/components/site/footer";
 import { BackToTop } from "@/components/site/back-to-top";
@@ -63,7 +64,7 @@ export default async function LocaleLayout({
     signOut: messages["common.signOut"],
   };
 
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+  const baseUrl = await getBaseUrl();
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "GovernmentOrganization",

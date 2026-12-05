@@ -1,8 +1,7 @@
 import type { MetadataRoute } from "next";
 import { prisma } from "@/lib/db";
 import { locales } from "@/i18n/config";
-
-const baseUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+import { getBaseUrl } from "@/lib/base-url";
 
 const staticPaths = [
   "",
@@ -19,6 +18,7 @@ const staticPaths = [
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const baseUrl = await getBaseUrl();
   const now = new Date();
 
   const entries: MetadataRoute.Sitemap = [];
