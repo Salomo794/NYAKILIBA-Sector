@@ -38,7 +38,7 @@ PRISMA="/app/node_modules/.bin/prisma"
 
 # --- Embedded PostgreSQL (used only when DATABASE_URL is absent) ------------
 find_pg_bin() {
-  for dir in /usr/libexec/postgresql17 /usr/libexec/postgresql /usr/lib/postgresql/17/bin /usr/local/pgsql/bin /usr/bin; do
+  for dir in /usr/libexec/postgresql* /usr/lib/postgresql/*/bin /usr/local/pgsql/bin /usr/bin; do
     if [ -x "$dir/$1" ]; then
       printf '%s' "$dir/$1"
       return 0
