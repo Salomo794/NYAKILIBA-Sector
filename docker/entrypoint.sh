@@ -102,6 +102,20 @@ if [ -n "${DATABASE_URL:-}" ]; then
 fi
 
 # --- First-run content ------------------------------------------------------
+# `prisma db seed` resolves its command through PATH, which does not contain
+# node_modules/.bin in this container (it failed with "spawn tsx ENOENT" and left
+# the site without an admin account). Call the TypeScript runner directly.
+run_seed() {
+  if [ -x /app/node_modules/.bin/tsx ]; then
+    /app/node_modules/.bin/tsx /app/prisma/seed.ts
+  elif command -v tsx >/dev/null 2>&1; then
+    tsx /app/prisma/seed.ts
+  else
+    # Node 22.6+ strips TypeScript types without an extra runner.
+    node --experimental-strip-types /app/prisma/seed.ts
+  fi
+}
+
 seed_if_needed() {
   count="$(node -e '
     const { PrismaClient } = require("@prisma/client");
@@ -116,7 +130,7 @@ seed_if_needed() {
   case "${count}" in
     0)
       log "Empty database detected; loading the first-run content."
-      if ! "${PRISMA}" db seed; then
+      if ! run_seed; then
         log "WARNING: seeding failed; the site will start with empty content lists."
       fi
       ;;
