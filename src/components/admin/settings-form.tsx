@@ -36,6 +36,14 @@ export function SettingsForm({
           label={messages["admin.contactPhone"]}
           defaultValue={settings.contactPhone}
         />
+        <FormField
+          id="settings-contactPhoneInternational"
+          name="contactPhoneInternational"
+          type="tel"
+          label={messages["admin.contactPhoneInternational"]}
+          defaultValue={settings.contactPhoneInternational}
+          help="+250 787 474 591"
+        />
       </div>
 
       <div className="grid gap-4 lg:grid-cols-3">
@@ -88,6 +96,37 @@ export function SettingsForm({
         defaultValue={settings.mapUrl}
         help="https://..."
       />
+
+      <fieldset className="space-y-4">
+        <legend className="text-sm font-bold uppercase tracking-wide text-slate-500">
+          {messages["admin.socialLinks"]}
+        </legend>
+        <p className="text-xs text-slate-500">{messages["admin.socialHelp"]}</p>
+        <FormField
+          id="settings-socialInstagram"
+          name="socialInstagram"
+          type="url"
+          label={messages["social.instagram"]}
+          defaultValue={settings.social.instagram}
+          help="https://..."
+        />
+        <FormField
+          id="settings-socialFacebook"
+          name="socialFacebook"
+          type="url"
+          label={messages["social.facebook"]}
+          defaultValue={settings.social.facebook}
+          help="https://..."
+        />
+        <FormField
+          id="settings-socialX"
+          name="socialX"
+          type="url"
+          label={messages["social.x"]}
+          defaultValue={settings.social.x}
+          help="https://..."
+        />
+      </fieldset>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <FormField
