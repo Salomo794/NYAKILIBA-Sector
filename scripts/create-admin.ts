@@ -6,6 +6,7 @@ import bcrypt from "bcryptjs";
 // The password is read from the environment only and is never printed or written to disk.
 //
 //   ADMIN_EMAIL=sanidavid914@gmail.com ADMIN_NAME="Full Name" ADMIN_PASSWORD=... npm run create-admin
+//   ADMIN_ONLY_IF_MISSING=1 skips an account that already exists (used by the container entrypoint).
 
 const prisma = new PrismaClient();
 
@@ -38,6 +39,16 @@ async function main() {
   }
 
   const passwordHash = await bcrypt.hash(password, 12);
+
+  // ADMIN_ONLY_IF_MISSING=1 makes the script idempotent for container startup:
+  // an existing account is never reset, so a password changed by the user survives restarts.
+  if (process.env.ADMIN_ONLY_IF_MISSING === "1") {
+    const existing = await prisma.user.findUnique({ where: { email } });
+    if (existing) {
+      console.log(`Admin ${email} already exists; left unchanged.`);
+      return;
+    }
+  }
 
   const user = await prisma.user.upsert({
     where: { email },
