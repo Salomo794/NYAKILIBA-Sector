@@ -313,6 +313,23 @@ const rw: Partial<Messages> = {
   "admin.themeLight": "Uburyo bw'urumuri",
   "admin.unread": "bitarasomwa",
   "common.backToTop": "Subira hejuru",
+// DRAFT translations for the keys below: rw/fr text needs native-speaker review.
+  "auth.showPassword": "Erekana ijambo ry'ibanga",
+  "auth.hidePassword": "Hisha ijambo ry'ibanga",
+  "auth.changePasswordTitle": "Hindura ijambo ry'ibanga",
+  "auth.changePassword": "Hindura ijambo ry'ibanga",
+  "auth.currentPassword": "Ijambo ry'ibanga risanzwe",
+  "auth.mustChangePasswordIntro": "Hitamo ijambo ry'ibanga rishya mbere yo gukomeza.",
+  "social.followUs": "Dukurikire",
+  "social.instagram": "Instagram",
+  "social.facebook": "Facebook",
+  "social.x": "X (Twitter)",
+  "social.followOnInstagram": "Dukurikire kuri Instagram",
+  "social.followOnFacebook": "Dukurikire kuri Facebook",
+  "social.followOnX": "Dukurikire kuri X",
+  "admin.socialLinks": "Amahuza y'imbuga mbonezamubano",
+  "admin.socialHelp": "Siga ubusa kugira ngo uru rubuga rutagaragare.",
+  "admin.contactPhoneInternational": "Telefoni (uburyo mpuzamahanga)",
 } as const;
 
 export default rw;

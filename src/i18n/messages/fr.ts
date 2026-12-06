@@ -313,6 +313,23 @@ const fr: Partial<Messages> = {
   "admin.themeLight": "Mode clair",
   "admin.unread": "non lus",
   "common.backToTop": "Retour en haut",
+// DRAFT translations for the keys below: rw/fr text needs native-speaker review.
+  "auth.showPassword": "Afficher le mot de passe",
+  "auth.hidePassword": "Masquer le mot de passe",
+  "auth.changePasswordTitle": "Changer le mot de passe",
+  "auth.changePassword": "Changer le mot de passe",
+  "auth.currentPassword": "Mot de passe actuel",
+  "auth.mustChangePasswordIntro": "Choisissez un nouveau mot de passe avant de continuer.",
+  "social.followUs": "Suivez-nous",
+  "social.instagram": "Instagram",
+  "social.facebook": "Facebook",
+  "social.x": "X (Twitter)",
+  "social.followOnInstagram": "Suivez-nous sur Instagram",
+  "social.followOnFacebook": "Suivez-nous sur Facebook",
+  "social.followOnX": "Suivez-nous sur X",
+  "admin.socialLinks": "Liens vers les réseaux sociaux",
+  "admin.socialHelp": "Laissez un champ vide pour masquer ce réseau.",
+  "admin.contactPhoneInternational": "Téléphone (format international)",
 } as const;
 
 export default fr;

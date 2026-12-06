@@ -461,6 +461,22 @@ const en = {
   "admin.draftOnly": "Drafts",
   "admin.filterStatus": "Filter by status",
   "admin.optionalNote": "Optional note visible to staff only",
+  "auth.showPassword": "Show password",
+  "auth.hidePassword": "Hide password",
+  "auth.changePasswordTitle": "Change password",
+  "auth.changePassword": "Change password",
+  "auth.currentPassword": "Current password",
+  "auth.mustChangePasswordIntro": "Choose a new password before continuing.",
+  "social.followUs": "Follow us",
+  "social.instagram": "Instagram",
+  "social.facebook": "Facebook",
+  "social.x": "X (Twitter)",
+  "social.followOnInstagram": "Follow us on Instagram",
+  "social.followOnFacebook": "Follow us on Facebook",
+  "social.followOnX": "Follow us on X",
+  "admin.socialLinks": "Social links",
+  "admin.socialHelp": "Leave a field empty to hide that network.",
+  "admin.contactPhoneInternational": "Phone (international)",
 } as const;
 
 export default en;
