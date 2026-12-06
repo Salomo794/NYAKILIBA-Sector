@@ -141,12 +141,12 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               }`}
             >
               {stats.map((stat) => (
-                <div key={stat.label} className="px-6 py-7 text-center">
+                <div key={stat.key} className="px-6 py-7 text-center">
                   <dd className="text-[2rem] font-bold leading-none tabular-nums text-brand-800 sm:text-[2.25rem]">
                     {stat.value}
                   </dd>
                   <dt className="mt-2.5 text-[11px] font-bold uppercase tracking-[0.14em] text-slate-500">
-                    {stat.label}
+                    {messages[`about.${stat.key}`]}
                   </dt>
                 </div>
               ))}
