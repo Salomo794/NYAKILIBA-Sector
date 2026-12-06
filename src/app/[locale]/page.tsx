@@ -132,7 +132,13 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         <section aria-label={messages["about.title"]} className="relative z-10 -mt-14 sm:-mt-16">
           <div className="container-page">
             <dl
-              className={`card grid divide-y divide-slate-200 overflow-hidden sm:divide-x sm:divide-y-0 ${STAT_COLUMNS[stats.length] ?? "sm:grid-cols-3"}`}
+              className={`card grid divide-y divide-slate-200 overflow-hidden sm:divide-x sm:divide-y-0 ${
+                stats.length === 1
+                  ? "sm:grid-cols-1"
+                  : stats.length === 2
+                    ? "sm:grid-cols-2"
+                    : "sm:grid-cols-3"
+              }`}
             >
               {stats.map((stat) => (
                 <div key={stat.label} className="px-6 py-7 text-center">
