@@ -20,7 +20,8 @@ describe("PasswordInput", () => {
   it("renders a masked input by default", () => {
     expect(markup).toContain('type="password"');
     expect(markup).toContain('name="password"');
-    expect(markup).toContain('autocomplete="new-password"');
+    // React 19 serialises the attribute as autoComplete; HTML attribute names are case-insensitive.
+    expect(markup.toLowerCase()).toContain('autocomplete="new-password"');
   });
 
   it("renders a real button that never submits the form", () => {
