@@ -2,9 +2,12 @@ import { defineConfig } from "vitest/config";
 import { fileURLToPath } from "node:url";
 
 export default defineConfig({
-  // tsconfig keeps Next.js' "jsx: preserve"; Vitest needs a real transform to import .tsx components.
-  esbuild: {
-    jsx: "automatic",
+  // tsconfig keeps Next.js' "jsx: preserve"; Vitest's oxc transform needs an explicit
+  // runtime to import .tsx components inside tests.
+  oxc: {
+    jsx: {
+      runtime: "automatic",
+    },
   },
   resolve: {
     alias: {
