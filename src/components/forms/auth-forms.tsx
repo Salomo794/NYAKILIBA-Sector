@@ -12,6 +12,7 @@ import {
   resetPasswordAction,
 } from "@/actions/auth";
 import { FieldError } from "@/components/forms/field-error";
+import { PasswordInput } from "@/components/forms/password-input";
 
 function FormAlert({ status, message }: { status: string; message?: string }) {
   if (!message) return null;
@@ -77,20 +78,16 @@ export function LoginForm({
       </div>
 
       <div className="mt-4">
-        <label htmlFor="login-password" className="label">
-          {messages["auth.password"]}
-        </label>
-        <input
+        <PasswordInput
           id="login-password"
           name="password"
-          type="password"
-          required
-          maxLength={72}
+          label={messages["auth.password"]}
+          showLabel={messages["auth.showPassword"]}
+          hideLabel={messages["auth.hidePassword"]}
           autoComplete="current-password"
-          className="input"
-          aria-invalid={!!state.errors?.password}
+          required
+          error={state.errors?.password?.[0]}
         />
-        <FieldError errors={state.errors?.password} />
       </div>
 
       <button type="submit" className="btn-primary mt-5 w-full" disabled={pending}>
@@ -166,43 +163,27 @@ export function RegisterForm({
       </div>
 
       <div className="mt-4 grid gap-4 sm:grid-cols-2">
-        <div>
-          <label htmlFor="register-password" className="label">
-            {messages["auth.password"]}
-          </label>
-          <input
-            id="register-password"
-            name="password"
-            type="password"
-            required
-            minLength={10}
-            maxLength={72}
-            autoComplete="new-password"
-            className="input"
-            aria-invalid={!!state.errors?.password}
-            aria-describedby="register-password-help"
-          />
-          <p id="register-password-help" className="field-help">
-            {messages["auth.passwordHint"]}
-          </p>
-          <FieldError errors={state.errors?.password} />
-        </div>
-        <div>
-          <label htmlFor="register-confirm" className="label">
-            {messages["auth.confirmPassword"]}
-          </label>
-          <input
-            id="register-confirm"
-            name="confirmPassword"
-            type="password"
-            required
-            maxLength={72}
-            autoComplete="new-password"
-            className="input"
-            aria-invalid={!!state.errors?.confirmPassword}
-          />
-          <FieldError errors={state.errors?.confirmPassword} />
-        </div>
+        <PasswordInput
+          id="register-password"
+          name="password"
+          label={messages["auth.password"]}
+          showLabel={messages["auth.showPassword"]}
+          hideLabel={messages["auth.hidePassword"]}
+          autoComplete="new-password"
+          required
+          help={messages["auth.passwordHint"]}
+          error={state.errors?.password?.[0]}
+        />
+        <PasswordInput
+          id="register-confirm"
+          name="confirmPassword"
+          label={messages["auth.confirmPassword"]}
+          showLabel={messages["auth.showPassword"]}
+          hideLabel={messages["auth.hidePassword"]}
+          autoComplete="new-password"
+          required
+          error={state.errors?.confirmPassword?.[0]}
+        />
       </div>
 
       <button type="submit" className="btn-primary mt-5 w-full" disabled={pending}>
@@ -289,42 +270,30 @@ export function ResetPasswordForm({
       <FormAlert status={state.status} message={state.message} />
 
       <div>
-        <label htmlFor="reset-password" className="label">
-          {messages["auth.newPassword"]}
-        </label>
-        <input
+        <PasswordInput
           id="reset-password"
           name="password"
-          type="password"
-          required
-          minLength={10}
-          maxLength={72}
+          label={messages["auth.newPassword"]}
+          showLabel={messages["auth.showPassword"]}
+          hideLabel={messages["auth.hidePassword"]}
           autoComplete="new-password"
-          className="input"
-          aria-invalid={!!state.errors?.password}
-          aria-describedby="reset-password-help"
+          required
+          help={messages["auth.passwordHint"]}
+          error={state.errors?.password?.[0]}
         />
-        <p id="reset-password-help" className="field-help">
-          {messages["auth.passwordHint"]}
-        </p>
-        <FieldError errors={state.errors?.password} />
       </div>
 
       <div className="mt-4">
-        <label htmlFor="reset-confirm" className="label">
-          {messages["auth.confirmPassword"]}
-        </label>
-        <input
+        <PasswordInput
           id="reset-confirm"
           name="confirmPassword"
-          type="password"
-          required
-          maxLength={72}
+          label={messages["auth.confirmPassword"]}
+          showLabel={messages["auth.showPassword"]}
+          hideLabel={messages["auth.hidePassword"]}
           autoComplete="new-password"
-          className="input"
-          aria-invalid={!!state.errors?.confirmPassword}
+          required
+          error={state.errors?.confirmPassword?.[0]}
         />
-        <FieldError errors={state.errors?.confirmPassword} />
       </div>
 
       <button type="submit" className="btn-primary mt-5 w-full" disabled={pending}>
