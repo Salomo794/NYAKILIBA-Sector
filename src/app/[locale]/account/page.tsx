@@ -67,6 +67,9 @@ export default async function AccountPage({
             <Link href={`/${locale}/request-service`} className="btn-primary">
               {messages["account.newRequest"]}
             </Link>
+            <Link href={`/${locale}/account/password`} className="btn-outline">
+              {messages["auth.changePassword"]}
+            </Link>
             <form action={logoutAction}>
               <input type="hidden" name="csrf" value={csrf} />
               <input type="hidden" name="locale" value={locale} />
