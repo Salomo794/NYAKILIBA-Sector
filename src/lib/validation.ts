@@ -230,6 +230,20 @@ export const contactNumberSchema = z.object({
   published: z.boolean(),
 });
 
+export const changePasswordSchema = z
+  .object({
+    currentPassword: z.string().min(1, "Enter your current password."),
+    password: passwordSchema,
+    confirmPassword: z
+      .string()
+      .optional()
+      .transform((value) => value ?? ""),
+  })
+  .refine((data) => data.confirmPassword === "" || data.confirmPassword === data.password, {
+    message: "Passwords do not match.",
+    path: ["confirmPassword"],
+  });
+
 export const userCreateSchema = z
   .object({
     name: text(2, 100),
