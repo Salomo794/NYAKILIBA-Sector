@@ -1,105 +1,160 @@
-import { PrismaClient, Role, ContactCategory } from "@prisma/client";
-import bcrypt from "bcryptjs";
+import { PrismaClient, ContactCategory } from "@prisma/client";
 
 const prisma = new PrismaClient();
+
+// NOTE ON TRANSLATIONS
+// English text is authoritative. The Kinyarwanda (rw) and French (fr) strings below are
+// DRAFT translations and need review by a native speaker before they are treated as official.
 
 const OFFICE_PHOTO = "/images/nyakiliba-sector-office.jpg";
 const OFFICE_ALT_EN =
   "Staff and community members standing in front of the Nyakiliba Sector office building.";
 
-const ADMIN_EMAIL = process.env.SEED_ADMIN_EMAIL ?? "admin@nyakiliba.example";
-const ADMIN_PASSWORD = process.env.SEED_ADMIN_PASSWORD ?? "ChangeMe-1234!";
-const ADMIN_NAME = process.env.SEED_ADMIN_NAME ?? "Sector Administrator";
+const CONTACT_EMAIL = "sanidavid914@gmail.com";
+const CONTACT_PHONE_LOCAL = "0787474591";
+const CONTACT_PHONE_INTL = "+250 787 474 591";
+const CONTACT_ADDRESS = "Nyakiliba, Rubavu (Rwanda)";
+const OFFICE_HOURS = "8:00-18:00";
+
+const SOCIAL_INSTAGRAM = "https://www.instagram.com/sanidavid.dev/";
+const SOCIAL_FACEBOOK = "";
+const SOCIAL_X = "";
+
+/** Today's date as YYYY-MM-DD (used for the news publication date and "last updated"). */
+function today(): string {
+  return new Date().toISOString().slice(0, 10);
+}
+
+/** The last Saturday of the current month, or of next month when it already passed. */
+function nextLastSaturday(): Date {
+  const now = new Date();
+  for (let offset = 0; offset <= 2; offset += 1) {
+    const year = now.getFullYear();
+    const month = now.getMonth() + offset;
+    const lastDay = new Date(Date.UTC(year, month + 1, 0));
+    while (lastDay.getUTCDay() !== 6) {
+      lastDay.setUTCDate(lastDay.getUTCDate() - 1);
+    }
+    if (lastDay.getTime() >= Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())) {
+      return lastDay;
+    }
+  }
+  return new Date();
+}
+
+function isBlankOrPlaceholder(value: string): boolean {
+  const trimmed = value.trim();
+  return trimmed === "" || trimmed === "-" || trimmed.startsWith("[Placeholder");
+}
+
+/**
+ * Creates the setting when missing. When it already exists, only replaces a blank or
+ * placeholder value so that figures and links entered in the admin Settings page survive
+ * a re-seed (the seed runs on every container start).
+ */
+async function upsertSetting(key: string, value: string): Promise<void> {
+  const existing = await prisma.setting.findUnique({ where: { key } });
+  if (!existing) {
+    await prisma.setting.create({ data: { key, value } });
+    return;
+  }
+  if (value !== "" && isBlankOrPlaceholder(existing.value)) {
+    await prisma.setting.update({ where: { key }, data: { value } });
+  }
+}
 
 async function main() {
-  const passwordHash = await bcrypt.hash(ADMIN_PASSWORD, 12);
-
-  await prisma.user.upsert({
-    where: { email: ADMIN_EMAIL },
-    update: { role: Role.ADMIN, name: ADMIN_NAME },
-    create: {
-      email: ADMIN_EMAIL,
-      passwordHash,
-      name: ADMIN_NAME,
-      role: Role.ADMIN,
-    },
-  });
-
   const settings: Record<string, string> = {
-    "contact.email": "",
-    "contact.phone": "",
-    "contact.address.en": "Nyakiliba Sector office",
-    "contact.address.rw": "Ibiro by'Umurenge wa Nyakiliba",
-    "contact.address.fr": "Bureau du secteur de Nyakiliba",
-    "contact.hours.en": "[Placeholder: office hours]",
-    "contact.hours.rw": "[Placeholder: amasaha y'akazi]",
-    "contact.hours.fr": "[Placeholder : heures d'ouverture]",
+    "contact.email": CONTACT_EMAIL,
+    "contact.phone": CONTACT_PHONE_LOCAL,
+    "contact.phoneInternational": CONTACT_PHONE_INTL,
+    "contact.address.en": CONTACT_ADDRESS,
+    "contact.address.rw": CONTACT_ADDRESS,
+    "contact.address.fr": CONTACT_ADDRESS,
+    "contact.hours.en": OFFICE_HOURS,
+    "contact.hours.rw": OFFICE_HOURS,
+    "contact.hours.fr": OFFICE_HOURS,
     "contact.mapUrl": "",
-    "stats.population": "-",
-    "stats.cells": "-",
-    "stats.villages": "-",
-    "site.lastUpdated": "2026-11-07",
+    // Statistics stay empty until the official figures are entered in the admin settings.
+    "stats.population": "",
+    "stats.cells": "",
+    "stats.villages": "",
+    "social.instagram": SOCIAL_INSTAGRAM,
+    "social.facebook": SOCIAL_FACEBOOK,
+    "social.x": SOCIAL_X,
+    "site.lastUpdated": today(),
   };
 
   for (const [key, value] of Object.entries(settings)) {
-    await prisma.setting.upsert({
-      where: { key },
-      update: {},
-      create: { key, value },
-    });
+    await upsertSetting(key, value);
   }
 
+  // Remove the earlier placeholder news item so only real content is published.
+  await prisma.news.deleteMany({ where: { id: "seed-news-placeholder" } });
+
+  const launchNews = {
+    id: "seed-news-website-online",
+    slug: "our-new-sector-website-is-online",
+    titleEn: "Our new sector website is online",
+    titleRw: "Urubuga rushya rw'umurenge ruri kumurongo",
+    titleFr: "Notre nouveau site web du secteur est en ligne",
+    excerptEn:
+      "The Nyakiliba Sector website now offers news, events, services, and a way to contact the office and track requests.",
+    excerptRw:
+      "Urubuga rw'Umurenge wa Nyakiliba rutanga ubu amakuru, ibikorwa, serivisi, uburyo bwo kuvugana n'ibiro no gukurikirana ubusabe.",
+    excerptFr:
+      "Le site du secteur de Nyakiliba propose désormais les actualités, les événements, les services, ainsi qu'un moyen de contacter le bureau et de suivre les demandes.",
+    bodyEn:
+      "The Nyakiliba Sector website is now online.\n\nOn this website you can read news and upcoming events, find the services offered by the sector office, contact the office, and track a service request.",
+    bodyRw:
+      "Urubuga rw'Umurenge wa Nyakiliba ruri kumurongo.\n\nKuri uru rubuga ushobora gusoma amakuru n'ibikorwa biri imbere, kubona serivisi zitangwa n'ibiro by'umurenge, kuvugana n'ibiro, no gukurikirana ubusabe bwawe.",
+    bodyFr:
+      "Le site du secteur de Nyakiliba est désormais en ligne.\n\nSur ce site, vous pouvez lire les actualités et les prochains événements, consulter les services proposés par le bureau du secteur, contacter le bureau et suivre une demande de service.",
+    categoryEn: "Announcement",
+    categoryRw: "Itangazo",
+    categoryFr: "Annonce",
+    coverImage: OFFICE_PHOTO,
+    coverAlt: OFFICE_ALT_EN,
+    published: true,
+    publishedAt: new Date(),
+  };
+
   await prisma.news.upsert({
-    where: { id: "seed-news-placeholder" },
+    where: { id: launchNews.id },
     update: {},
-    create: {
-      id: "seed-news-placeholder",
-      slug: "placeholder-announcement",
-      titleEn: "[Placeholder news title]",
-      titleRw: "[Placeholder: umutwe w'inkuru]",
-      titleFr: "[Placeholder : titre de l'actualité]",
-      excerptEn: "[Placeholder: short summary of the news.]",
-      excerptRw: "[Placeholder: incamake y'inkuru.]",
-      excerptFr: "[Placeholder : bref résumé.]",
-      bodyEn:
-        "[Placeholder: short summary of the news.]\n\n[Placeholder: replace this with the full announcement. Do not publish invented information.]",
-      bodyRw:
-        "[Placeholder: incamake y'inkuru.]\n\n[Placeholder: shyiramo inkuru yuzuye. Ntukoreshe amakuru utazi.]",
-      bodyFr:
-        "[Placeholder : bref résumé.]\n\n[Placeholder : remplacez ceci par l'annonce complète. Ne publiez pas d'informations inventées.]",
-      categoryEn: "Announcement",
-      categoryRw: "Itangazo",
-      categoryFr: "Annonce",
-      coverImage: OFFICE_PHOTO,
-      coverAlt: OFFICE_ALT_EN,
-      published: true,
-      publishedAt: new Date("2026-11-07T08:00:00.000Z"),
-    },
+    create: launchNews,
   });
 
-  const eventDate = new Date();
-  eventDate.setDate(eventDate.getDate() + 14);
-  eventDate.setHours(9, 0, 0, 0);
+  // Remove the earlier placeholder event so only real content is published.
+  await prisma.event.deleteMany({ where: { id: "seed-event-placeholder" } });
 
-  await prisma.event.upsert({
-    where: { id: "seed-event-placeholder" },
-    update: {},
-    create: {
-      id: "seed-event-placeholder",
-      slug: "placeholder-umuganda",
-      titleEn: "[Placeholder: Umuganda / meeting / training]",
-      titleRw: "[Placeholder: Umuganda / inama / amahugurwa]",
-      titleFr: "[Placeholder : Umuganda / réunion / formation]",
-      descriptionEn: "[Placeholder: describe the event and who should attend.]",
-      descriptionRw: "[Placeholder: sobanura igikorwa n'abagomba kwitabira.]",
-      descriptionFr: "[Placeholder : décrivez l'événement et les personnes concernées.]",
-      locationEn: "[Placeholder place]",
-      locationRw: "[Placeholder: aho bizabera]",
-      locationFr: "[Placeholder : lieu]",
-      startsAt: eventDate,
-      published: true,
-    },
-  });
+  const umugandaStart = nextLastSaturday();
+  const umuganda = {
+    id: "seed-event-umuganda",
+    slug: "monthly-umuganda",
+    titleEn: "Monthly Umuganda",
+    titleRw: "Umuganda wa buri kwezi",
+    titleFr: "Umuganda mensuel",
+    descriptionEn:
+      "Umuganda is held on the last Saturday of every month. It takes place in your own cell or village. Please confirm the details with the sector office or your village leader.",
+    descriptionRw:
+      "Umuganda uba ku wa gatandatu wa nyuma wa buri kwezi. Ubera mu kagari cyangwa umudugudu wawe. Nyamuneka emeza amakuru ku biro by'umurenge cyangwa ku muyobozi w'umudugudu wawe.",
+    descriptionFr:
+      "L'Umuganda a lieu le dernier samedi de chaque mois. Il se déroule dans votre propre cellule ou village. Veuillez confirmer les détails auprès du bureau du secteur ou du responsable de votre village.",
+    locationEn: "In your own cell or village",
+    locationRw: "Mu kagari cyangwa umudugudu wawe",
+    locationFr: "Dans votre propre cellule ou village",
+    startsAt: umugandaStart,
+    published: true,
+  };
+
+  const existingUmuganda = await prisma.event.findUnique({ where: { id: umuganda.id } });
+  if (!existingUmuganda) {
+    await prisma.event.create({ data: umuganda });
+  } else if (existingUmuganda.startsAt.getTime() < Date.now()) {
+    // Keep the recurring date current without touching anything edited in the admin area.
+    await prisma.event.update({ where: { id: umuganda.id }, data: { startsAt: umugandaStart } });
+  }
 
   await prisma.galleryImage.upsert({
     where: { id: "seed-gallery-office" },
@@ -153,6 +208,7 @@ async function main() {
     });
   }
 
+  // DRAFT: the Kinyarwanda (rw) and French (fr) step text below needs native-speaker review.
   const services = [
     {
       id: "seed-service-documents",
@@ -163,10 +219,27 @@ async function main() {
       descriptionEn: "How to request official documents.",
       descriptionRw: "Uko wasaba ibyangombwa.",
       descriptionFr: "Comment demander des documents officiels.",
-      stepsEn: "[Placeholder: step 1]\n[Placeholder: step 2]\n[Placeholder: step 3]",
-      stepsRw:
-        "[Placeholder: intambwe ya 1]\n[Placeholder: intambwe ya 2]\n[Placeholder: intambwe ya 3]",
-      stepsFr: "[Placeholder : étape 1]\n[Placeholder : étape 2]\n[Placeholder : étape 3]",
+      stepsEn: [
+        "Visit or contact the sector office.",
+        "Tell the officer which document you need.",
+        "Bring your national ID and any supporting papers the officer asks for.",
+        "Follow the officer's instructions to complete the request.",
+        "Please confirm requirements with the sector office.",
+      ].join("\n"),
+      stepsRw: [
+        "Sura ibiro by'umurenge cyangwa ubihamagare.",
+        "Bwira umukozi icyangombwa ukeneye.",
+        "Zana indangamuntu yawe n'izindi nyandiko umukozi yakubwiye kuzana.",
+        "Kurikiza amabwiriza y'umukozi kugira ngo urangize ubusabe.",
+        "Nyamuneka emeza ibisabwa ku biro by'umurenge.",
+      ].join("\n"),
+      stepsFr: [
+        "Rendez-vous au bureau du secteur ou contactez-le.",
+        "Indiquez à l'agent le document dont vous avez besoin.",
+        "Apportez votre carte d'identité nationale et les pièces justificatives demandées par l'agent.",
+        "Suivez les instructions de l'agent pour finaliser votre demande.",
+        "Veuillez confirmer les conditions auprès du bureau du secteur.",
+      ].join("\n"),
       sortOrder: 0,
     },
     {
@@ -178,9 +251,24 @@ async function main() {
       descriptionEn: "Programs and activities for residents.",
       descriptionRw: "Gahunda n'ibikorwa by'abaturage.",
       descriptionFr: "Programmes et activités pour les habitants.",
-      stepsEn: "[Placeholder: step 1]\n[Placeholder: step 2]",
-      stepsRw: "[Placeholder: intambwe ya 1]\n[Placeholder: intambwe ya 2]",
-      stepsFr: "[Placeholder : étape 1]\n[Placeholder : étape 2]",
+      stepsEn: [
+        "Ask the sector office or your village leader about current programs.",
+        "Register your interest.",
+        "Attend the meeting or activity you are invited to.",
+        "Please confirm requirements with the sector office.",
+      ].join("\n"),
+      stepsRw: [
+        "Baza ibiro by'umurenge cyangwa umuyobozi w'umudugudu wawe ku bijyanye na gahunda zihari.",
+        "Yandikishe ugaragaze ko ushishikajwe.",
+        "Witabire inama cyangwa igikorwa watumiwe.",
+        "Nyamuneka emeza ibisabwa ku biro by'umurenge.",
+      ].join("\n"),
+      stepsFr: [
+        "Renseignez-vous auprès du bureau du secteur ou du responsable de votre village sur les programmes en cours.",
+        "Manifestez votre intérêt.",
+        "Participez à la réunion ou à l'activité à laquelle vous êtes invité.",
+        "Veuillez confirmer les conditions auprès du bureau du secteur.",
+      ].join("\n"),
       sortOrder: 1,
     },
     {
@@ -192,28 +280,56 @@ async function main() {
       descriptionEn: "Registration and permit procedures.",
       descriptionRw: "Uko kwiyandikisha no gusaba uruhushya.",
       descriptionFr: "Procédures d'enregistrement et de permis.",
-      stepsEn: "[Placeholder: step 1]\n[Placeholder: step 2]",
-      stepsRw: "[Placeholder: intambwe ya 1]\n[Placeholder: intambwe ya 2]",
-      stepsFr: "[Placeholder : étape 1]\n[Placeholder : étape 2]",
+      stepsEn: [
+        "Contact the sector office to ask which registration or permit you need.",
+        "Submit your application as instructed.",
+        "Wait for the office's reply.",
+        "Please confirm requirements with the sector office.",
+      ].join("\n"),
+      stepsRw: [
+        "Hamagara ibiro by'umurenge ubaze uwo kwiyandikisha cyangwa uruhushya ukeneye.",
+        "Tumiza ubusabe bwawe nk'uko babikubwiye.",
+        "Tegereza igisubizo cy'ibiro.",
+        "Nyamuneka emeza ibisabwa ku biro by'umurenge.",
+      ].join("\n"),
+      stepsFr: [
+        "Contactez le bureau du secteur pour savoir quel enregistrement ou permis vous est nécessaire.",
+        "Déposez votre demande selon les instructions reçues.",
+        "Attendez la réponse du bureau.",
+        "Veuillez confirmer les conditions auprès du bureau du secteur.",
+      ].join("\n"),
       sortOrder: 2,
     },
   ];
 
   for (const service of services) {
-    await prisma.service.upsert({
-      where: { id: service.id },
-      update: {},
-      create: { ...service, published: true },
-    });
+    const existing = await prisma.service.findUnique({ where: { id: service.id } });
+    if (!existing) {
+      await prisma.service.create({ data: { ...service, published: true } });
+    } else if (
+      isBlankOrPlaceholder(existing.stepsEn) ||
+      existing.stepsEn.includes("[Placeholder")
+    ) {
+      await prisma.service.update({
+        where: { id: service.id },
+        data: {
+          stepsEn: service.stepsEn,
+          stepsRw: service.stepsRw,
+          stepsFr: service.stepsFr,
+        },
+      });
+    }
   }
 
+  // Emergency numbers are still missing: these rows stay as visible markers until the
+  // official numbers are provided.
   const contacts = [
     {
       id: "seed-contact-emergency-1",
       labelEn: "Emergency contact 1",
       labelRw: "Nimero y'ihutirwa 1",
       labelFr: "Contact d'urgence 1",
-      phone: "[Placeholder]",
+      phone: "[Placeholder: emergency number]",
       category: ContactCategory.EMERGENCY,
       sortOrder: 0,
     },
@@ -222,7 +338,7 @@ async function main() {
       labelEn: "Emergency contact 2",
       labelRw: "Nimero y'ihutirwa 2",
       labelFr: "Contact d'urgence 2",
-      phone: "[Placeholder]",
+      phone: "[Placeholder: emergency number]",
       category: ContactCategory.EMERGENCY,
       sortOrder: 1,
     },
@@ -237,13 +353,8 @@ async function main() {
   }
 
   console.log("Seed complete.");
-  console.log(`Admin account: ${ADMIN_EMAIL}`);
-  if (!process.env.SEED_ADMIN_PASSWORD) {
-    console.log(
-      `IMPORTANT: the default admin password is "${ADMIN_PASSWORD}" - change it after first login.`,
-    );
-  }
-  console.log("All placeholders are marked with [Placeholder] and must be replaced.");
+  console.log("No admin account is created by the seed. Use `npm run create-admin` instead.");
+  console.log("Placeholders marked with [Placeholder] must be replaced.");
 }
 
 main()
