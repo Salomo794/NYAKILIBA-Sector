@@ -230,18 +230,43 @@ export const contactNumberSchema = z.object({
   published: z.boolean(),
 });
 
-export const userCreateSchema = z.object({
-  name: text(2, 100),
-  email,
-  password: passwordSchema,
-  role: z.enum(["ADMIN", "STAFF", "RESIDENT"]),
-});
+export const userCreateSchema = z
+  .object({
+    name: text(2, 100),
+    email,
+    password: passwordSchema,
+    confirmPassword: z
+      .string()
+      .optional()
+      .transform((value) => value ?? ""),
+    role: z.enum(["ADMIN", "STAFF", "RESIDENT"]),
+  })
+  .refine((data) => data.confirmPassword === "" || data.confirmPassword === data.password, {
+    message: "Passwords do not match.",
+    path: ["confirmPassword"],
+  });
 
-export const userUpdateSchema = z.object({
-  name: text(2, 100),
-  role: z.enum(["ADMIN", "STAFF", "RESIDENT"]),
-  isActive: z.boolean(),
-});
+export const userUpdateSchema = z
+  .object({
+    name: text(2, 100),
+    role: z.enum(["ADMIN", "STAFF", "RESIDENT"]),
+    isActive: z.boolean(),
+    password: z
+      .string()
+      .optional()
+      .transform((value) => value ?? "")
+      .refine((value) => value === "" || passwordSchema.safeParse(value).success, {
+        message: "Password must be at least 10 characters and contain letters and numbers.",
+      }),
+    confirmPassword: z
+      .string()
+      .optional()
+      .transform((value) => value ?? ""),
+  })
+  .refine((data) => data.confirmPassword === "" || data.confirmPassword === data.password, {
+    message: "Passwords do not match.",
+    path: ["confirmPassword"],
+  });
 
 const optionalEmail = z
   .string()
