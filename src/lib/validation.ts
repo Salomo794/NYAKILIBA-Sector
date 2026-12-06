@@ -36,10 +36,14 @@ const email = z
   .transform((value) => value.toLowerCase());
 
 export const emailSchema = email;
+// Minimum strength: at least 10 characters, containing both letters and numbers.
 export const passwordSchema = z
   .string()
   .min(10, "Password must be at least 10 characters.")
-  .max(72, "Password must be at most 72 characters.");
+  .max(72, "Password must be at most 72 characters.")
+  .refine((value) => /[A-Za-z]/.test(value) && /[0-9]/.test(value), {
+    message: "Password must contain both letters and numbers.",
+  });
 
 export const localeSchema = z.enum(locales);
 
@@ -249,6 +253,16 @@ const optionalEmail = z
     message: "Invalid email.",
   });
 
+const optionalHttpsUrl = z
+  .string()
+  .trim()
+  .max(300)
+  .optional()
+  .transform((value) => value ?? "")
+  .refine((value) => value === "" || /^https:\/\/\S+$/i.test(value), {
+    message: "Must be an https:// link or empty.",
+  });
+
 export const settingsSchema = z.object({
   contactEmail: optionalEmail,
   contactPhone: optionalText(40).transform((value) => value ?? ""),
@@ -267,9 +281,14 @@ export const settingsSchema = z.object({
     .refine((value) => value === "" || /^https:\/\//.test(value), {
       message: "Must be an HTTPS URL.",
     }),
-  statsPopulation: text(0, 40).transform((value) => value || "-"),
-  statsCells: text(0, 40).transform((value) => value || "-"),
-  statsVillages: text(0, 40).transform((value) => value || "-"),
+  contactPhoneInternational: optionalText(40).transform((value) => value ?? ""),
+  socialInstagram: optionalHttpsUrl,
+  socialFacebook: optionalHttpsUrl,
+  socialX: optionalHttpsUrl,
+  // Statistics stay empty until the official figures are confirmed; empty means not published.
+  statsPopulation: text(0, 40).transform((value) => value || ""),
+  statsCells: text(0, 40).transform((value) => value || ""),
+  statsVillages: text(0, 40).transform((value) => value || ""),
   lastUpdated: optionalText(40).transform((value) => value ?? ""),
 });
 
