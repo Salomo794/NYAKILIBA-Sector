@@ -467,6 +467,7 @@ const en = {
   "auth.changePassword": "Change password",
   "auth.currentPassword": "Current password",
   "auth.mustChangePasswordIntro": "Choose a new password before continuing.",
+  "auth.passwordUnchanged": "The new password must be different from your current one.",
   "social.followUs": "Follow us",
   "social.instagram": "Instagram",
   "social.facebook": "Facebook",
