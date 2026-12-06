@@ -158,5 +158,48 @@ if [ -z "${DATABASE_URL:-}" ]; then
   log "No database available; skipping the first-run content seed."
 fi
 
+# --- Administrator ----------------------------------------------------------
+# No administrator is ever seeded from a file: the account is created from the
+# hosting environment variables ADMIN_EMAIL / ADMIN_NAME / ADMIN_PASSWORD, so the
+# password never enters the repository, the seed or the logs. An existing account
+# is left untouched, so a password the owner changed is never overwritten.
+remove_legacy_default_admin() {
+  node -e '
+    const { PrismaClient } = require("@prisma/client");
+    const prisma = new PrismaClient();
+    prisma.user
+      .deleteMany({ where: { email: "admin@nyakiliba.example" } })
+      .then((result) => {
+        if (result.count > 0) console.log("[startup] Removed the legacy default admin account.");
+      })
+      .catch(() => console.log("[startup] The legacy default admin account could not be removed automatically."))
+      .finally(() => prisma.$disconnect());
+  ' 2>/dev/null || true
+}
+
+bootstrap_admin() {
+  if [ -z "${ADMIN_EMAIL:-}" ] || [ -z "${ADMIN_PASSWORD:-}" ]; then
+    log "No ADMIN_EMAIL/ADMIN_PASSWORD configured; skipping admin bootstrap (use npm run create-admin or set them in Settings)."
+    return 0
+  fi
+  export ADMIN_EMAIL ADMIN_PASSWORD
+  ADMIN_NAME="${ADMIN_NAME:-Sector Administrator}"
+  export ADMIN_NAME
+  # Never reset an existing account: the owner's changed password must survive restarts.
+  export ADMIN_ONLY_IF_MISSING=1
+  if [ -x /app/node_modules/.bin/tsx ]; then
+    /app/node_modules/.bin/tsx /app/scripts/create-admin.ts || log "WARNING: admin bootstrap failed; check that ADMIN_PASSWORD has at least 10 characters with letters and numbers."
+  elif command -v tsx >/dev/null 2>&1; then
+    tsx /app/scripts/create-admin.ts || log "WARNING: admin bootstrap failed; check ADMIN_PASSWORD strength."
+  else
+    node --experimental-strip-types /app/scripts/create-admin.ts || log "WARNING: admin bootstrap failed; check ADMIN_PASSWORD strength."
+  fi
+}
+
+if [ -n "${DATABASE_URL:-}" ]; then
+  remove_legacy_default_admin
+  bootstrap_admin
+fi
+
 log "Starting the web server on 0.0.0.0:${PORT}"
 exec npm start
