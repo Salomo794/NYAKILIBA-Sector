@@ -689,6 +689,7 @@ export async function updateSettingsAction(
   const entries: Array<[string, string]> = [
     ["contact.email", parsed.data.contactEmail],
     ["contact.phone", parsed.data.contactPhone],
+    ["contact.phoneInternational", parsed.data.contactPhoneInternational],
     ["contact.address.rw", parsed.data.addressRw],
     ["contact.address.en", parsed.data.addressEn],
     ["contact.address.fr", parsed.data.addressFr],
@@ -696,6 +697,9 @@ export async function updateSettingsAction(
     ["contact.hours.en", parsed.data.hoursEn],
     ["contact.hours.fr", parsed.data.hoursFr],
     ["contact.mapUrl", parsed.data.mapUrl],
+    ["social.instagram", parsed.data.socialInstagram],
+    ["social.facebook", parsed.data.socialFacebook],
+    ["social.x", parsed.data.socialX],
     ["stats.population", parsed.data.statsPopulation],
     ["stats.cells", parsed.data.statsCells],
     ["stats.villages", parsed.data.statsVillages],
