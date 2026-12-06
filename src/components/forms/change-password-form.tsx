@@ -74,7 +74,7 @@ export function ChangePasswordForm({
       />
 
       <button type="submit" className="btn-primary w-full" disabled={pending}>
-        {pending ? messages["auth.saving"] : messages["auth.resetPassword"]}
+        {messages["auth.resetPassword"]}
       </button>
 
       {mustChange ? (
