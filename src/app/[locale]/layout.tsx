@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { isLocale, locales, htmlLang, type Locale } from "@/i18n/config";
 import { getMessages } from "@/i18n/dictionaries";
 import { getCurrentUser } from "@/lib/auth/session";
-import { getSiteSettings } from "@/lib/settings";
+import { getSiteSettings, activeSocialLinks } from "@/lib/settings";
 import { buildMetadata } from "@/lib/seo";
 import { getBaseUrl } from "@/lib/base-url";
 import { SiteHeader } from "@/components/site/header";
@@ -72,9 +72,20 @@ export default async function LocaleLayout({
     slogan: messages["site.tagline"],
     url: `${baseUrl}/${locale}`,
     image: `${baseUrl}${SITE.officePhoto}`,
-    address: { "@type": "PostalAddress", addressCountry: "RW", addressLocality: "Nyakiliba" },
+    address: {
+      "@type": "PostalAddress",
+      addressCountry: "RW",
+      addressLocality: "Nyakiliba",
+      addressRegion: "Rubavu",
+    },
     ...(settings.contactEmail ? { email: settings.contactEmail } : {}),
-    ...(settings.contactPhone ? { telephone: settings.contactPhone } : {}),
+    ...(settings.contactPhoneInternational || settings.contactPhone
+      ? { telephone: settings.contactPhoneInternational || settings.contactPhone }
+      : {}),
+    ...(settings.hours.en ? { openingHours: settings.hours.en } : {}),
+    ...(activeSocialLinks(settings.social).length > 0
+      ? { sameAs: activeSocialLinks(settings.social).map((link) => link.url) }
+      : {}),
   };
 
   return (
@@ -98,6 +109,8 @@ export default async function LocaleLayout({
           messages={messages}
           email={settings.contactEmail}
           phone={settings.contactPhone}
+          phoneInternational={settings.contactPhoneInternational}
+          social={settings.social}
           hours={settings.hours[locale]}
           address={settings.address[locale]}
           lastUpdated={settings.lastUpdated}
