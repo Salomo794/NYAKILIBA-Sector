@@ -666,6 +666,13 @@ export async function updateUserAction(
       name: parsed.data.name,
       role: parsed.data.role as Role,
       isActive: parsed.data.isActive,
+      ...(parsed.data.password
+        ? {
+            passwordHash: await hashPassword(parsed.data.password),
+            // A password set by an administrator must be replaced by the account owner.
+            mustChangePassword: true,
+          }
+        : {}),
     },
   });
 
