@@ -6,7 +6,7 @@ import { isLocale, type Locale } from "@/i18n/config";
 import { getMessages } from "@/i18n/dictionaries";
 import { buildMetadata } from "@/lib/seo";
 import { SITE } from "@/lib/site";
-import { getSiteSettings } from "@/lib/settings";
+import { getSiteSettings, visibleStats } from "@/lib/settings";
 import { getLatestNews, getPublishedServices, getUpcomingEvents } from "@/lib/queries";
 import { truncate } from "@/lib/utils";
 import { NewsCard } from "@/components/site/news-card";
@@ -80,11 +80,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     },
   ];
 
-  const stats = [
-    { label: messages["about.population"], value: settings.stats.population },
-    { label: messages["about.cells"], value: settings.stats.cells },
-    { label: messages["about.villages"], value: settings.stats.villages },
-  ];
+  // Only statistics with a confirmed value are shown; the strip disappears when all are empty.
+  const stats = visibleStats(settings.stats);
 
   return (
     <>
@@ -131,22 +128,26 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </div>
       </section>
 
-      <section aria-label={messages["about.title"]} className="relative z-10 -mt-14 sm:-mt-16">
-        <div className="container-page">
-          <dl className="card grid divide-y divide-slate-200 overflow-hidden sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-            {stats.map((stat) => (
-              <div key={stat.label} className="px-6 py-7 text-center">
-                <dd className="text-[2rem] font-bold leading-none tabular-nums text-brand-800 sm:text-[2.25rem]">
-                  {stat.value}
-                </dd>
-                <dt className="mt-2.5 text-[11px] font-bold uppercase tracking-[0.14em] text-slate-500">
-                  {stat.label}
-                </dt>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
+      {stats.length > 0 ? (
+        <section aria-label={messages["about.title"]} className="relative z-10 -mt-14 sm:-mt-16">
+          <div className="container-page">
+            <dl
+              className={`card grid divide-y divide-slate-200 overflow-hidden sm:divide-x sm:divide-y-0 ${STAT_COLUMNS[stats.length] ?? "sm:grid-cols-3"}`}
+            >
+              {stats.map((stat) => (
+                <div key={stat.label} className="px-6 py-7 text-center">
+                  <dd className="text-[2rem] font-bold leading-none tabular-nums text-brand-800 sm:text-[2.25rem]">
+                    {stat.value}
+                  </dd>
+                  <dt className="mt-2.5 text-[11px] font-bold uppercase tracking-[0.14em] text-slate-500">
+                    {stat.label}
+                  </dt>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+      ) : null}
 
       <section className="section">
         <div className="container-page grid items-start gap-10 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
