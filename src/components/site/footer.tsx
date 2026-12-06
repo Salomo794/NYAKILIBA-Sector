@@ -1,22 +1,28 @@
 import Link from "next/link";
 import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n/dictionaries";
+import { telHref, type SocialLinks } from "@/lib/settings";
+import { FollowUs } from "@/components/site/follow-us";
 
 export function SiteFooter({
   locale,
   messages,
   email,
   phone,
+  phoneInternational,
   hours,
   address,
+  social,
   lastUpdated,
 }: {
   locale: Locale;
   messages: Messages;
   email: string;
   phone: string;
+  phoneInternational: string;
   hours: string;
   address: string;
+  social: SocialLinks;
   lastUpdated: string;
 }) {
   const year = new Date().getFullYear();
@@ -51,6 +57,15 @@ export function SiteFooter({
           <p className="mt-5 max-w-sm text-sm leading-relaxed text-slate-400">
             {messages["home.welcomeText"]}
           </p>
+          <FollowUs
+            social={social}
+            heading={messages["social.followUs"]}
+            labels={{
+              instagram: messages["social.followOnInstagram"],
+              facebook: messages["social.followOnFacebook"],
+              x: messages["social.followOnX"],
+            }}
+          />
         </div>
 
         <div>
@@ -94,9 +109,7 @@ export function SiteFooter({
                   >
                     {email}
                   </a>
-                ) : (
-                  <span className="text-slate-500">[Placeholder: email]</span>
-                )}
+                ) : null}
               </dd>
             </div>
             <div>
@@ -106,14 +119,20 @@ export function SiteFooter({
               <dd className="mt-1">
                 {phone ? (
                   <a
-                    href={`tel:${phone.replace(/\s+/g, "")}`}
+                    href={telHref(phone)}
                     className="text-slate-300 transition hover:text-white"
                   >
                     {phone}
                   </a>
-                ) : (
-                  <span className="text-slate-500">[Placeholder: phone]</span>
-                )}
+                ) : null}
+                {phoneInternational ? (
+                  <a
+                    href={telHref(phoneInternational)}
+                    className="mt-1 block text-slate-400 transition hover:text-white"
+                  >
+                    {phoneInternational}
+                  </a>
+                ) : null}
               </dd>
             </div>
           </dl>
