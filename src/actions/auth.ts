@@ -4,13 +4,14 @@ import { createHash, randomBytes } from "node:crypto";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/db";
 import { hashPassword, verifyPassword } from "@/lib/auth/password";
-import { createSession, destroySession } from "@/lib/auth/session";
+import { createSession, destroySession, getCurrentUser } from "@/lib/auth/session";
 import { validateCsrf } from "@/lib/auth/csrf";
 import { getMessages } from "@/i18n/dictionaries";
 import { isLocale, type Locale } from "@/i18n/config";
 import { rateLimit, resetRateLimit } from "@/lib/rate-limit";
 import { getClientIp, normalizeIp } from "@/lib/request";
 import {
+  changePasswordSchema,
   fieldErrors,
   forgotPasswordSchema,
   formDataToObject,
@@ -82,6 +83,11 @@ export async function loginAction(
     email: user.email,
     name: user.name,
   });
+
+  // An account whose password was set by an administrator must choose its own first.
+  if (user.mustChangePassword) {
+    redirect(`/${locale}/account/password`);
+  }
 
   redirect(safeNext(typeof raw.next === "string" ? raw.next : undefined, locale, user.role));
 }
@@ -225,6 +231,68 @@ export async function resetPasswordAction(
   ]);
 
   return { status: "success", message: messages["auth.resetDone"] };
+}
+
+export async function changePasswordAction(
+  _previous: ActionState,
+  formData: FormData,
+): Promise<ActionState> {
+  const raw = formDataToObject(formData);
+  const locale = resolveLocale(raw);
+  const messages = getMessages(locale);
+
+  if (!(await validateCsrf(formData))) {
+    return { status: "error", message: messages["admin.csrf"] };
+  }
+
+  const current = await getCurrentUser();
+  if (!current) {
+    redirect(`/${locale}/login`);
+  }
+
+  const user = await prisma.user.findUnique({ where: { id: current.id } });
+  if (!user || !user.isActive) {
+    return { status: "error", message: messages["auth.invalidCredentials"] };
+  }
+
+  const parsed = changePasswordSchema.safeParse(raw);
+  if (!parsed.success) {
+    return {
+      status: "error",
+      message: messages["common.error"],
+      errors: fieldErrors(parsed.error),
+    };
+  }
+
+  if (!(await verifyPassword(parsed.data.currentPassword, user.passwordHash))) {
+    return {
+      status: "error",
+      message: messages["auth.invalidCredentials"],
+      errors: { currentPassword: [messages["auth.invalidCredentials"]] },
+    };
+  }
+
+  if (await verifyPassword(parsed.data.password, user.passwordHash)) {
+    return {
+      status: "error",
+      message: messages["auth.passwordUnchanged"],
+      errors: { password: [messages["auth.passwordUnchanged"]] },
+    };
+  }
+
+  const passwordHash = await hashPassword(parsed.data.password);
+  await prisma.user.update({
+    where: { id: user.id },
+    data: { passwordHash, mustChangePassword: false },
+  });
+  await createSession({
+    sub: user.id,
+    role: user.role,
+    email: user.email,
+    name: user.name,
+  });
+
+  redirect(`/${locale}/account`);
 }
 
 export async function logoutAction(formData: FormData): Promise<void> {
