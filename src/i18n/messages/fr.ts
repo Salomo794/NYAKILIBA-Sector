@@ -320,6 +320,7 @@ const fr: Partial<Messages> = {
   "auth.changePassword": "Changer le mot de passe",
   "auth.currentPassword": "Mot de passe actuel",
   "auth.mustChangePasswordIntro": "Choisissez un nouveau mot de passe avant de continuer.",
+  "auth.passwordUnchanged": "Le nouveau mot de passe doit être différent de l'actuel.",
   "social.followUs": "Suivez-nous",
   "social.instagram": "Instagram",
   "social.facebook": "Facebook",
