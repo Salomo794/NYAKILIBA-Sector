@@ -4,9 +4,10 @@ import { isLocale, type Locale } from "@/i18n/config";
 import { getMessages } from "@/i18n/dictionaries";
 import { buildMetadata } from "@/lib/seo";
 import { SITE } from "@/lib/site";
-import { getSiteSettings } from "@/lib/settings";
+import { getSiteSettings, telHref } from "@/lib/settings";
 import { getCsrfToken } from "@/lib/auth/csrf";
 import { PageHero } from "@/components/site/page-hero";
+import { FollowUs } from "@/components/site/follow-us";
 import { ContactForm } from "@/components/forms/contact-form";
 
 export const dynamic = "force-dynamic";
@@ -62,9 +63,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
                     <a href={`mailto:${settings.contactEmail}`} className="link">
                       {settings.contactEmail}
                     </a>
-                  ) : (
-                    <span className="text-slate-400">[Placeholder: email]</span>
-                  )}
+                  ) : null}
                 </dd>
               </div>
               <div>
@@ -73,12 +72,18 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
                 </dt>
                 <dd className="mt-1 text-sm font-semibold">
                   {settings.contactPhone ? (
-                    <a href={`tel:${settings.contactPhone.replace(/\s+/g, "")}`} className="link">
+                    <a href={telHref(settings.contactPhone)} className="link">
                       {settings.contactPhone}
                     </a>
-                  ) : (
-                    <span className="text-slate-400">[Placeholder: phone]</span>
-                  )}
+                  ) : null}
+                  {settings.contactPhoneInternational ? (
+                    <a
+                      href={telHref(settings.contactPhoneInternational)}
+                      className="link mt-1 block"
+                    >
+                      {settings.contactPhoneInternational}
+                    </a>
+                  ) : null}
                 </dd>
               </div>
               <div>
@@ -88,6 +93,17 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
                 <dd className="mt-1 text-sm font-semibold">{settings.hours[locale]}</dd>
               </div>
             </dl>
+
+            <FollowUs
+              social={settings.social}
+              heading={messages["social.followUs"]}
+              variant="inline"
+              labels={{
+                instagram: messages["social.followOnInstagram"],
+                facebook: messages["social.followOnFacebook"],
+                x: messages["social.followOnX"],
+              }}
+            />
 
             <h3 className="mt-8 text-sm font-bold uppercase tracking-wide text-slate-600">
               {messages["contact.map"]}
