@@ -320,6 +320,7 @@ const rw: Partial<Messages> = {
   "auth.changePassword": "Hindura ijambo ry'ibanga",
   "auth.currentPassword": "Ijambo ry'ibanga risanzwe",
   "auth.mustChangePasswordIntro": "Hitamo ijambo ry'ibanga rishya mbere yo gukomeza.",
+  "auth.passwordUnchanged": "Ijambo ry'ibanga rishya rigomba gutandukana n'irisanzwe.",
   "social.followUs": "Dukurikire",
   "social.instagram": "Instagram",
   "social.facebook": "Facebook",
