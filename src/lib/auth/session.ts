@@ -43,6 +43,13 @@ export async function destroySession(): Promise<void> {
   });
 }
 
+export function isSessionVersionCurrent(
+  tokenVersion: number | undefined,
+  userVersion: number,
+): boolean {
+  return (tokenVersion ?? 0) === userVersion;
+}
+
 export const getSession = cache(async (): Promise<SessionPayload | null> => {
   const jar = await cookies();
   const token = jar.get(SESSION_COOKIE)?.value;
