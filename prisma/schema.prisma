@@ -42,6 +42,8 @@ model User {
   role            Role      @default(RESIDENT)
   isActive        Boolean   @default(true)
   mustChangePassword Boolean @default(false)
+  // Bumped whenever credentials change so older session cookies stop validating.
+  sessionVersion  Int       @default(0)
   emailVerifiedAt DateTime?
   createdAt       DateTime  @default(now())
   updatedAt       DateTime  @updatedAt
@@ -49,6 +51,8 @@ model User {
   news                News[]               @relation("NewsAuthor")
   serviceRequests     ServiceRequest[]
   passwordResetTokens PasswordResetToken[]
+  emailChangeTokens   EmailChangeToken[]
+  auditLogs           AuditLog[]           @relation("AuditActor")
 
   @@index([role])
 }
@@ -64,6 +68,37 @@ model PasswordResetToken {
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId])
+}
+
+// Pending change of a user's own login email. The raw token is only ever sent by
+// email; the database stores its SHA-256 hash.
+model EmailChangeToken {
+  id        String    @id @default(cuid())
+  tokenHash String    @unique
+  userId    String
+  newEmail  String
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+// Who changed what, and when. Never stores password values or tokens.
+model AuditLog {
+  id         String   @id @default(cuid())
+  actorId    String?
+  actorEmail String
+  action     String
+  detail     String?  @db.Text
+  createdAt  DateTime @default(now())
+
+  actor User? @relation("AuditActor", fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@index([createdAt])
+  @@index([actorId])
 }
 
 model News {
