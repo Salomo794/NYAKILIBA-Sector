@@ -5,7 +5,7 @@ import type { Role } from "@prisma/client";
 import { prisma } from "@/lib/db";
 import type { Locale } from "@/i18n/config";
 import { getSessionMaxAge, SESSION_COOKIE } from "./secret";
-import { signSessionToken, verifySessionToken, type SessionPayload } from "./token";
+import { signSessionToken, verifySessionToken, type SessionInput, type SessionPayload } from "./token";
 import { isAdmin, isStaff } from "./rbac";
 
 export type { SessionPayload };
@@ -18,7 +18,7 @@ export type CurrentUser = {
   role: Role;
 };
 
-export async function createSession(payload: SessionPayload): Promise<void> {
+export async function createSession(payload: SessionInput): Promise<void> {
   const maxAge = getSessionMaxAge();
   const token = await signSessionToken(payload);
 
@@ -56,10 +56,12 @@ export const getCurrentUser = cache(async (): Promise<CurrentUser | null> => {
 
   const user = await prisma.user.findUnique({
     where: { id: session.sub },
-    select: { id: true, email: true, name: true, role: true, isActive: true },
+    select: { id: true, email: true, name: true, role: true, isActive: true, sessionVersion: true },
   });
 
   if (!user || !user.isActive) return null;
+  // A password change bumps sessionVersion, so cookies issued before it stop working.
+  if (!isSessionVersionCurrent(session.sv, user.sessionVersion)) return null;
   return { id: user.id, email: user.email, name: user.name, role: user.role };
 });
 
