@@ -244,6 +244,25 @@ export const changePasswordSchema = z
     path: ["confirmPassword"],
   });
 
+// Self-service account settings: display name, login email and password.
+export const accountNameSchema = z.object({ name: text(2, 60) });
+
+export const accountEmailSchema = z.object({
+  email,
+  currentPassword: z.string().min(1).max(72),
+});
+
+export const accountPasswordSchema = z
+  .object({
+    currentPassword: z.string().min(1).max(72),
+    password: passwordSchema,
+    confirmPassword: z.string().min(1).max(72),
+  })
+  .refine((data) => data.password === data.confirmPassword, {
+    message: "auth.passwordMismatch",
+    path: ["confirmPassword"],
+  });
+
 export const userCreateSchema = z
   .object({
     name: text(2, 100),
