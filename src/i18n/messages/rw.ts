@@ -150,7 +150,7 @@ const rw: Partial<Messages> = {
   "search.resultsTitle": "Ibisubizo",
   "search.allResults": "Ibisubizo byose",
 
-  "auth.loginTitle": "Injira",
+  "auth.loginTitle": "Kwinjira",
   "auth.loginIntro": "Injira kugira ngo ucunge urubuga cyangwa ukurikirane ibisabwa byawe.",
   "auth.email": "Aderesi ya imeri",
   "auth.password": "Ijambo ry'ibanga",

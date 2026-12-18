@@ -59,7 +59,14 @@ export async function middleware(request: NextRequest) {
 
   const locale = first;
 
-  if (segments[1] === "admin") {
+  const isAdminRoute = segments[1] === "admin";
+  // /account/settings belongs to the signed-in account area. Guarding it in the
+  // middleware gives signed-out visitors a real 307 redirect instead of a
+  // streamed page-level redirect (HTTP 200 with a meta refresh).
+  const isAccountSettings =
+    segments[1] === "account" && segments[2] === "settings" && segments.length === 3;
+
+  if (isAdminRoute || isAccountSettings) {
     const token = request.cookies.get(SESSION_COOKIE)?.value;
     const session = token ? await verifySessionToken(token) : null;
 
@@ -70,7 +77,7 @@ export async function middleware(request: NextRequest) {
       return setCsrfCookie(NextResponse.redirect(url), csrfToken);
     }
 
-    if (session.role === "RESIDENT") {
+    if (isAdminRoute && session.role === "RESIDENT") {
       const url = request.nextUrl.clone();
       url.pathname = `/${locale}/account`;
       url.search = "?error=forbidden";
