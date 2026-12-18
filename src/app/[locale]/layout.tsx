@@ -53,6 +53,7 @@ export default async function LocaleLayout({
     contact: messages["nav.contact"],
     contacts: messages["nav.contacts"],
     account: messages["nav.account"],
+    settings: messages["account.settings"],
     admin: messages["nav.admin"],
     login: messages["nav.login"],
     searchLabel: messages["header.searchLabel"],

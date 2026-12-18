@@ -198,6 +198,18 @@ export default async function AdminDashboardPage({
       </div>
 
       <section className="card mt-6 flex flex-wrap items-center gap-3 p-4">
+        <Link
+          href={`/${locale}/account/settings#name`}
+          className="btn-primary gap-2 px-4 py-2 text-xs"
+        >
+          {messages["account.changeName"]}
+        </Link>
+        <Link
+          href={`/${locale}/account/settings#password`}
+          className="btn-outline gap-2 px-4 py-2 text-xs"
+        >
+          {messages["auth.changePassword"]}
+        </Link>
         {quickActions.map((action) => (
           <Link
             key={action.href}

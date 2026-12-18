@@ -51,6 +51,12 @@ export default async function AdminLayout({
               <div className="min-w-0">
                 <p className="truncate text-sm font-bold text-ink">{user.name}</p>
                 <span className="badge-brand mt-1">{roleMessage}</span>
+                <Link
+                  href={`/${locale}/account/settings`}
+                  className="mt-1 block text-[11px] font-semibold text-brand-700 hover:underline"
+                >
+                  {messages["account.settings"]}
+                </Link>
               </div>
             </div>
             <p className="mt-4 px-3 text-xs font-bold uppercase tracking-[0.18em] text-slate-400">
@@ -68,6 +74,9 @@ export default async function AdminLayout({
                 </Link>
                 <Link href={`/${locale}/account`} className="link">
                   {messages["nav.account"]}
+                </Link>
+                <Link href={`/${locale}/account/settings`} className="link">
+                  {messages["account.settings"]}
                 </Link>
               </div>
               <AdminThemeToggle

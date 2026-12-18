@@ -20,6 +20,7 @@ export type HeaderLabels = {
   contact: string;
   contacts: string;
   account: string;
+  settings: string;
   admin: string;
   login: string;
   searchLabel: string;
@@ -200,6 +201,14 @@ export function SiteHeader({
           </nav>
 
           <div className="hidden items-center gap-2 xl:flex">
+            {user ? (
+              <Link
+                href={`/${locale}/account/settings`}
+                className="link px-2 py-2 text-xs font-semibold"
+              >
+                {labels.settings}
+              </Link>
+            ) : null}
             <Link href={accountHref} className="btn-primary px-4 py-2 text-xs">
               {accountLabel}
             </Link>
@@ -298,7 +307,15 @@ export function SiteHeader({
               {accountLabel}
             </Link>
             {user ? (
-              <span className="text-xs font-semibold text-slate-500">{user.name}</span>
+              <>
+                <Link
+                  href={`/${locale}/account/settings`}
+                  className="btn-outline px-4 py-2 text-sm"
+                >
+                  {labels.settings}
+                </Link>
+                <span className="text-xs font-semibold text-slate-500">{user.name}</span>
+              </>
             ) : null}
           </div>
         </div>

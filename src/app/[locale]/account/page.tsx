@@ -67,6 +67,9 @@ export default async function AccountPage({
             <Link href={`/${locale}/request-service`} className="btn-primary">
               {messages["account.newRequest"]}
             </Link>
+            <Link href={`/${locale}/account/settings`} className="btn-outline">
+              {messages["account.settings"]}
+            </Link>
             <Link href={`/${locale}/account/password`} className="btn-outline">
               {messages["auth.changePassword"]}
             </Link>
