@@ -16,6 +16,7 @@ export type CurrentUser = {
   email: string;
   name: string;
   role: Role;
+  sessionVersion: number;
 };
 
 export async function createSession(payload: SessionInput): Promise<void> {
@@ -69,7 +70,13 @@ export const getCurrentUser = cache(async (): Promise<CurrentUser | null> => {
   if (!user || !user.isActive) return null;
   // A password change bumps sessionVersion, so cookies issued before it stop working.
   if (!isSessionVersionCurrent(session.sv, user.sessionVersion)) return null;
-  return { id: user.id, email: user.email, name: user.name, role: user.role };
+  return {
+    id: user.id,
+    email: user.email,
+    name: user.name,
+    role: user.role,
+    sessionVersion: user.sessionVersion,
+  };
 });
 
 export async function requireUser(locale: Locale, nextPath?: string): Promise<CurrentUser> {
