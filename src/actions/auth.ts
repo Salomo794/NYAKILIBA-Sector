@@ -82,6 +82,7 @@ export async function loginAction(
     role: user.role,
     email: user.email,
     name: user.name,
+    sv: user.sessionVersion,
   });
 
   // An account whose password was set by an administrator must choose its own first.
@@ -141,6 +142,7 @@ export async function registerAction(
     role: user.role,
     email: user.email,
     name: user.name,
+    sv: user.sessionVersion,
   });
 
   redirect(`/${locale}/account`);
@@ -223,7 +225,10 @@ export async function resetPasswordAction(
   const passwordHash = await hashPassword(parsed.data.password);
 
   await prisma.$transaction([
-    prisma.user.update({ where: { id: record.userId }, data: { passwordHash } }),
+    prisma.user.update({
+      where: { id: record.userId },
+      data: { passwordHash, sessionVersion: { increment: 1 } },
+    }),
     prisma.passwordResetToken.update({ where: { id: record.id }, data: { usedAt: new Date() } }),
     prisma.passwordResetToken.deleteMany({
       where: { userId: record.userId, id: { not: record.id }, usedAt: null },
@@ -281,15 +286,17 @@ export async function changePasswordAction(
   }
 
   const passwordHash = await hashPassword(parsed.data.password);
+  const sessionVersion = user.sessionVersion + 1;
   await prisma.user.update({
     where: { id: user.id },
-    data: { passwordHash, mustChangePassword: false },
+    data: { passwordHash, mustChangePassword: false, sessionVersion },
   });
   await createSession({
     sub: user.id,
     role: user.role,
     email: user.email,
     name: user.name,
+    sv: sessionVersion,
   });
 
   redirect(`/${locale}/account`);
