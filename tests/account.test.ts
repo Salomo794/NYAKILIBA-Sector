@@ -79,7 +79,7 @@ async function setup() {
     ],
   ]);
   const audits: AuditEntry[] = [];
-  const tokens: EmailChangeTokenRecord[] = [];
+  const tokens: Array<EmailChangeTokenRecord & { tokenHash: string }> = [];
   const usedTokenIds: string[] = [];
   let tokenSeq = 0;
 
@@ -148,7 +148,7 @@ describe("display name", () => {
     const long = await changeOwnName(repo, "user-a", { name: "x".repeat(61) });
 
     expect(short).toEqual({ ok: false, code: "invalidName", field: "name" });
-    expect(long).toEqual({ ok: false, code: "invalidName" });
+    expect(long).toEqual({ ok: false, code: "invalidName", field: "name" });
     expect(mustUser(users, "user-a").name).toBe("User A");
     expect(audits).toHaveLength(0);
   });

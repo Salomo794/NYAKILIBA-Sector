@@ -112,7 +112,7 @@ export function hashEmailChangeToken(token: string): string {
   return createHash("sha256").update(token).digest("hex");
 }
 
-function issueField(error: { issues: Array<{ path: (string | number)[] }> }): string {
+function issueField(error: { issues: Array<{ path: readonly PropertyKey[] }> }): string {
   return String(error.issues[0]?.path[0] ?? "");
 }
 
